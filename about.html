@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TOTOAFYA</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free Website Template" name="keywords">
+        <meta content="Free Website Template" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <style>
+        /* ── Variables ── */
+        :root {
+            --navy:       #222831;
+            --navy-mid:   #393E46;
+            --gold:       #FDBE33;
+            --gold-dark:  #D99E1A;
+            --gold-soft:  #FEF5D9;
+            --white:      #FFFFFF;
+            --off-white:  #F9F8F5;
+            --muted:      #6B7280;
+            --border:     rgba(34,40,49,0.10);
+            --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+            --sh-sm: 0 2px 12px rgba(34,40,49,0.07);
+            --sh-md: 0 8px 32px rgba(34,40,49,0.12);
+            --font-d: 'Playfair Display', Georgia, serif;
+            --font-b: 'DM Sans', sans-serif;
+        }
+
+        /* Only affect the revamped content sections, not nav/header/footer */
+        .about-story, .stats-strip, .mvv-section,
+        .services-section, .team-strip, .cta-section {
+            font-family: var(--font-b);
+        }
+
+        /* ── Shared utilities ── */
+        .eyebrow {
+            font-size: 11px; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold-dark);
+            display: block; margin-bottom: 8px;
+        }
+        .section-ttl {
+            font-family: var(--font-d);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 0;
+        }
+        .title-bar {
+            display: block; width: 44px; height: 3px;
+            background: var(--gold); border-radius: 2px; margin-top: 12px;
+        }
+        .title-bar.center { margin-left: auto; margin-right: auto; }
+
+        /* ── About Story ── */
+        .about-story { padding: 96px 0; background: var(--off-white); }
+
+        .about-photo-stack { position: relative; height: 480px; }
+        .about-photo-stack .photo-main {
+            position: absolute; top: 0; left: 0;
+            width: 85%; height: 420px;
+            border-radius: var(--r-lg); object-fit: cover;
+            box-shadow: var(--sh-md);
+        }
+        .about-photo-stack .photo-accent {
+            position: absolute; bottom: 0; right: 0;
+            width: 50%; height: 220px;
+            border-radius: var(--r-md); object-fit: cover;
+            box-shadow: var(--sh-md);
+            border: 4px solid var(--white);
+        }
+        .about-photo-stack .years-badge {
+            position: absolute; top: 24px; right: 0;
+            width: 96px; height: 96px; border-radius: 50%;
+            background: var(--gold);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            box-shadow: 0 6px 24px rgba(253,190,51,0.45);
+            z-index: 3;
+        }
+        .about-photo-stack .years-badge span:first-child {
+            font-family: var(--font-d); font-size: 28px; font-weight: 700;
+            color: var(--navy); line-height: 1;
+        }
+        .about-photo-stack .years-badge span:last-child {
+            font-size: 10px; font-weight: 600; color: var(--navy);
+            letter-spacing: 0.5px; text-transform: uppercase;
+        }
+
+        .about-content { padding-left: 40px; }
+        .about-content .lead-text {
+            font-size: 17px; font-weight: 400; color: var(--navy);
+            line-height: 1.8; margin: 24px 0 18px;
+        }
+        .about-content .body-text {
+            font-size: 14.5px; font-weight: 300; color: var(--muted);
+            line-height: 1.85; margin-bottom: 22px;
+        }
+
+        /* Tabs */
+        .about-tabs .nav-pills { gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .about-tabs .nav-link {
+            font-family: var(--font-b); font-size: 13px; font-weight: 600;
+            padding: 8px 22px; border-radius: 24px;
+            border: 1.5px solid var(--border); color: var(--navy);
+            background: transparent; transition: all 0.22s ease;
+        }
+        .about-tabs .nav-link:hover { border-color: var(--gold); color: var(--gold-dark); }
+        .about-tabs .nav-link.active {
+            background: var(--navy); color: var(--gold) !important; border-color: var(--navy);
+        }
+        .about-tabs .tab-pane p {
+            font-size: 14.5px; color: var(--muted); font-weight: 300;
+            line-height: 1.85; margin: 0;
+        }
+
+        .btn-navy-about {
+            display: inline-block; background: var(--navy); color: var(--white) !important;
+            border: none; border-radius: 28px; padding: 11px 28px;
+            font-size: 13px; font-weight: 600; text-decoration: none;
+            transition: background 0.22s, transform 0.18s;
+        }
+        .btn-navy-about:hover { background: var(--navy-mid); transform: translateY(-2px); text-decoration: none; }
+
+        .btn-gold-about {
+            display: inline-block; background: var(--gold); color: var(--navy) !important;
+            border: none; border-radius: 28px; padding: 11px 28px;
+            font-size: 13px; font-weight: 700; text-decoration: none;
+            transition: background 0.22s, transform 0.18s;
+        }
+        .btn-gold-about:hover { background: var(--gold-dark); transform: translateY(-2px); text-decoration: none; }
+
+        /* ── Stats Strip ── */
+        .stats-strip {
+            background: var(--navy); padding: 64px 0;
+            position: relative; overflow: hidden;
+        }
+        .stats-strip::before {
+            content: '';
+            position: absolute; top: -120px; right: -120px;
+            width: 380px; height: 380px; border-radius: 50%;
+            border: 60px solid var(--gold); opacity: 0.05; pointer-events: none;
+        }
+        .stat-block { text-align: center; padding: 0 20px; position: relative; }
+        .stat-block + .stat-block::before {
+            content: ''; position: absolute; left: 0; top: 10%; bottom: 10%;
+            width: 1px; background: rgba(255,255,255,0.10);
+        }
+        .stat-block .stat-number {
+            font-family: var(--font-d); font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 700; color: var(--gold); line-height: 1;
+            display: block; margin-bottom: 8px;
+        }
+        .stat-block .stat-label {
+            font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+            text-transform: uppercase; color: rgba(255,255,255,0.60);
+        }
+        .stat-block i {
+            font-size: 26px; color: rgba(255,255,255,0.18);
+            margin-bottom: 14px; display: block;
+        }
+
+        /* ── Mission / Vision / Values ── */
+        .mvv-section { padding: 96px 0; background: var(--white); }
+
+        .mvv-card {
+            border: 1px solid var(--border); border-radius: var(--r-md);
+            padding: 38px 30px; height: 100%;
+            transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+            position: relative; overflow: hidden; background: var(--white);
+        }
+        .mvv-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 4px;
+            transform: scaleX(0); transform-origin: left; transition: transform 0.32s;
+        }
+        .mvv-card.card-mission::before { background: var(--gold); }
+        .mvv-card.card-vision::before  { background: var(--navy); }
+        .mvv-card.card-values::before  { background: linear-gradient(90deg, var(--gold), var(--navy)); }
+        .mvv-card:hover { transform: translateY(-7px); box-shadow: var(--sh-md); border-color: var(--gold); }
+        .mvv-card:hover::before { transform: scaleX(1); }
+
+        .mvv-icon {
+            width: 58px; height: 58px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; font-size: 22px;
+        }
+        .mvv-card.card-mission .mvv-icon { background: var(--gold-soft); color: var(--gold-dark); }
+        .mvv-card.card-vision  .mvv-icon { background: rgba(34,40,49,0.08); color: var(--navy); }
+        .mvv-card.card-values  .mvv-icon { background: var(--gold-soft); color: var(--navy); }
+
+        .mvv-card h3 { font-family: var(--font-d); font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+        .mvv-card p  { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.8; margin: 0; }
+
+        .values-list { list-style: none; padding: 0; margin: 0; }
+        .values-list li {
+            font-size: 14px; color: var(--navy); font-weight: 400;
+            padding: 7px 0 7px 24px; position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+        .values-list li:last-child { border-bottom: none; }
+        .values-list li::before {
+            content: '✓'; position: absolute; left: 0; top: 7px;
+            font-size: 11px; font-weight: 700; color: var(--gold-dark);
+        }
+
+        /* ── Services — Photo Cards ── */
+        .services-section { padding: 96px 0; background: var(--off-white); }
+
+        .svc-card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--r-md); overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .svc-card:hover { transform: translateY(-8px); box-shadow: var(--sh-md); border-color: var(--gold); }
+
+        .svc-photo { position: relative; height: 190px; overflow: hidden; }
+        .svc-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; display: block; }
+        .svc-card:hover .svc-photo img { transform: scale(1.07); }
+        .svc-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(34,40,49,0.5) 100%);
+            pointer-events: none;
+        }
+        .svc-badge {
+            position: absolute; top: 12px; left: 12px; z-index: 2;
+            background: var(--gold); color: var(--navy);
+            font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+        }
+        .svc-body { padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column; }
+        .svc-body h3 { font-family: var(--font-d); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+        .svc-body p  { font-size: 13.5px; color: var(--muted); font-weight: 300; line-height: 1.75; flex: 1; margin-bottom: 16px; }
+        .svc-body a  {
+            display: inline-block; font-size: 12px; font-weight: 600;
+            color: var(--navy) !important; border: 1.5px solid var(--gold) !important;
+            border-radius: 20px !important; padding: 6px 20px;
+            background: transparent !important; align-self: flex-start;
+            transition: background 0.22s; text-decoration: none;
+        }
+        .svc-body a:hover { background: var(--gold) !important; text-decoration: none; }
+
+        /* ── Team ── */
+        .team-strip { padding: 96px 0; background: var(--white); }
+
+        .team-card-new {
+            background: var(--off-white); border: 1px solid var(--border);
+            border-radius: var(--r-md); overflow: hidden; text-align: center;
+            transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+        }
+        .team-card-new:hover { transform: translateY(-6px); box-shadow: var(--sh-md); border-color: var(--gold); }
+
+        .team-photo-wrap { position: relative; height: 240px; overflow: hidden; }
+        .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s; display: block; }
+        .team-card-new:hover .team-photo-wrap img { transform: scale(1.05); }
+
+        .team-overlay-new {
+            position: absolute; inset: 0;
+            background: rgba(34,40,49,0.65);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            opacity: 0; transition: opacity 0.28s;
+        }
+        .team-card-new:hover .team-overlay-new { opacity: 1; }
+        .team-overlay-new a {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--gold); color: var(--navy) !important;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .team-overlay-new a:hover { background: var(--white); transform: scale(1.1); }
+
+        .team-info-new { padding: 18px 14px 22px; }
+        .team-info-new h4 { font-family: var(--font-d); font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+        .team-info-new span { font-size: 12px; color: var(--gold-dark); font-weight: 600; letter-spacing: 0.4px; }
+
+        /* ── Get Involved CTA ── */
+        .cta-section {
+            padding: 88px 0; background: var(--navy);
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .cta-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=40') center/cover no-repeat;
+            opacity: 0.08;
+        }
+        .cta-section::after {
+            content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 500px; border-radius: 50%;
+            border: 80px solid var(--gold); opacity: 0.05; pointer-events: none;
+        }
+        .cta-section .container { position: relative; z-index: 2; }
+        .cta-section h2 {
+            font-family: var(--font-d); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 700; color: var(--white); margin: 12px 0 16px;
+        }
+        .cta-section p {
+            font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 300;
+            max-width: 500px; margin: 0 auto 36px; line-height: 1.8;
+        }
+        .cta-section .eyebrow { color: var(--gold); }
+        .cta-btns { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up  { animation: fadeUp 0.65s ease both; }
+        .d1 { animation-delay: 0.10s; }
+        .d2 { animation-delay: 0.20s; }
+        .d3 { animation-delay: 0.30s; }
+        .d4 { animation-delay: 0.40s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 991px) {
+            .about-content { padding-left: 0; margin-top: 40px; }
+            .about-photo-stack { height: 340px; }
+            .about-photo-stack .photo-main { height: 300px; width: 100%; }
+            .about-photo-stack .photo-accent { display: none; }
+            .stat-block + .stat-block::before { display: none; }
+        }
+        @media (max-width: 767px) {
+            .about-story, .mvv-section, .services-section, .team-strip, .cta-section { padding: 60px 0; }
+            .stats-strip { padding: 48px 0; }
+            .stat-block { margin-bottom: 32px; }
+        }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p>+123 456 7890</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href=""><i class="fab fa-twitter"></i></a>
+                                <a href=""><i class="fab fa-facebook-f"></i></a>
+                                <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                <a href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">TOTOAFYA</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link active">About</a>
+                        <a href="causes.html" class="nav-item nav-link">Causes</a>
+                        <a href="event.html" class="nav-item nav-link">Events</a>
+                        <a href="blog.html" class="nav-item nav-link">Blog</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="single.html" class="dropdown-item">Detail Page</a>
+                                <a href="service.html" class="dropdown-item">What We Do</a>
+                                <a href="team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>About TotoAfya</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Causes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+
+        <!-- ════════════════════════════════════════
+             ABOUT STORY
+        ════════════════════════════════════════ -->
+        <section class="about-story">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- Photo stack -->
+                    <div class="col-lg-5 col-md-12 mb-5 mb-lg-0 fade-up">
+                        <div class="about-photo-stack">
+                            <img class="photo-main"
+                                 src="img\motherandbaby.jpg"
+                                 alt="Mother and child">
+                            <img class="photo-accent"
+                                 src="img\babyfeet.jpg"
+                                 alt="Newborn care">
+                            <div class="years-badge">
+                                <span>10+</span>
+                                <span>Years</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="col-lg-7 col-md-12 fade-up d1">
+                        <div class="about-content">
+                            <span class="eyebrow">Discover TotoAfya</span>
+                            <h2 class="section-ttl">Empowering Mothers &amp; Children Worldwide</h2>
+                            <span class="title-bar"></span>
+
+                            <p class="lead-text">
+                                TotoAfya is a community-driven initiative dedicated to improving maternal and child health around the world.
+                            </p>
+                            <p class="body-text">
+                                We combine digital resources, local outreach programs, and hands-on interventions to educate families on pregnancy care, nutrition, child development, and physiotherapy. Our programs also emphasize mental well-being, empowering mothers to cope with stress, access healthcare services, and make informed decisions.
+                            </p>
+                            <p class="body-text">
+                                Through workshops, community health events, and online platforms, we reach both urban and rural populations — ensuring no mother or child is left behind. By connecting healthcare professionals, volunteers, and local leaders, we foster a network that supports families at every stage.
+                            </p>
+
+                            <!-- Tabs -->
+                            <div class="about-tabs">
+                                <ul class="nav nav-pills" id="aboutTabs">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="pill" href="#tab-about">Who We Are</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="pill" href="#tab-mission">Mission</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="pill" href="#tab-vision">Vision</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="tab-about" class="tab-pane active">
+                                        <p>We are a community-driven and online initiative dedicated to improving the health and wellbeing of mothers and children. Our platform provides reliable guidance on pregnancy, maternal nutrition, child development, vaccination, and physiotherapy — creating stronger, healthier communities everywhere.</p>
+                                    </div>
+                                    <div id="tab-mission" class="tab-pane fade">
+                                        <p>Our mission is to ensure every mother and child has access to essential health knowledge and services. We aim to educate families on safe pregnancy practices, proper nutrition, and child care — increasing vaccination coverage and supporting physical development through personalized guidance programs.</p>
+                                    </div>
+                                    <div id="tab-vision" class="tab-pane fade">
+                                        <p>Our vision is a world where all mothers and children thrive in good health, equipped with the knowledge, support, and resources they need. We aspire to be a leading platform that bridges digital health resources with community action, building resilient, informed, and healthy communities globally.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4" style="display:flex; gap:14px; flex-wrap:wrap;">
+                                <a href="donate.html" class="btn-gold-about">Donate Now</a>
+                                <a href="volunteer.html" class="btn-navy-about">Become a Volunteer</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════
+             STATS STRIP
+        ════════════════════════════════════════ -->
+        <div class="stats-strip">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="stat-block fade-up">
+                            <i class="flaticon-home"></i>
+                            <span class="stat-number" data-toggle="counter-up">150</span>
+                            <span class="stat-label">Countries Reached</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="stat-block fade-up d1">
+                            <i class="flaticon-charity"></i>
+                            <span class="stat-number" data-toggle="counter-up">400</span>
+                            <span class="stat-label">Active Volunteers</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="stat-block fade-up d2">
+                            <i class="flaticon-kindness"></i>
+                            <span class="stat-number">$10,000</span>
+                            <span class="stat-label">Funding Goal</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-block fade-up d3">
+                            <i class="flaticon-donation"></i>
+                            <span class="stat-number">$5,000</span>
+                            <span class="stat-label">Raised So Far</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════
+             MISSION / VISION / VALUES
+        ════════════════════════════════════════ -->
+        <section class="mvv-section">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">What Drives Us</span>
+                    <h2 class="section-ttl">Our Mission, Vision &amp; Values</h2>
+                    <span class="title-bar center"></span>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d1">
+                        <div class="mvv-card card-mission">
+                            <div class="mvv-icon"><i class="fas fa-bullseye"></i></div>
+                            <h3>Our Mission</h3>
+                            <p>To bridge the gap between knowledge and action in maternal and child health — providing accessible guidance, training, and support to ensure safe pregnancies, healthy childhood growth, and early developmental interventions everywhere.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d2">
+                        <div class="mvv-card card-vision">
+                            <div class="mvv-icon"><i class="fas fa-eye"></i></div>
+                            <h3>Our Vision</h3>
+                            <p>A world where every mother and child thrives, free from preventable health challenges. We aspire to be a global hub for maternal and child health — connecting families with knowledge, support, and resources that empower them to flourish.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 mb-4 fade-up d3">
+                        <div class="mvv-card card-values">
+                            <div class="mvv-icon"><i class="fas fa-heart"></i></div>
+                            <h3>Our Values</h3>
+                            <ul class="values-list">
+                                <li>Compassion for every family we serve</li>
+                                <li>Accessibility — no one left behind</li>
+                                <li>Evidence-based health guidance</li>
+                                <li>Community-first collaboration</li>
+                                <li>Transparency &amp; accountability</li>
+                                <li>Sustainable, lasting impact</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════
+             SERVICES — PHOTO CARDS
+        ════════════════════════════════════════ -->
+        <section class="services-section">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">What We Offer</span>
+                    <h2 class="section-ttl">Comprehensive Care for Every Stage</h2>
+                    <span class="title-bar center"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:480px;margin:16px auto 0;">From pregnancy to early childhood, we provide the support and resources families need to thrive.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d1">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="img\pregnancyphysio.jpg" alt="Prenatal Care">
+                                <span class="svc-badge">Prenatal</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Prenatal Care</h3>
+                                <p>Comprehensive guidance for a healthy pregnancy journey, from first trimester to delivery.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d2">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="img\babyfeet.jpg" alt="Postnatal Support">
+                                <span class="svc-badge">Postnatal</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Postnatal Support</h3>
+                                <p>Expert care for new mothers and newborns, including breastfeeding support and recovery guidance.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d3">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Vaccination Tracking">
+                                <span class="svc-badge">Vaccines</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Vaccination Tracking</h3>
+                                <p>Never miss an immunization with our smart scheduling and reminder system for your child.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d1">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="img\causes-1df.jpg" alt="Child Development">
+                                <span class="svc-badge">Development</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Child Development</h3>
+                                <p>Track milestones and get personalized insights on your child's growth and developmental progress.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d2">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="img\telehealth.jpg" alt="Telehealth Services">
+                                <span class="svc-badge">Telehealth</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Telehealth Services</h3>
+                                <p>Connect with certified healthcare professionals from the comfort of your home, 24/7.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d3">
+                        <div class="svc-card">
+                            <div class="svc-photo">
+                                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Community Support">
+                                <span class="svc-badge">Community</span>
+                            </div>
+                            <div class="svc-body">
+                                <h3>Community Support</h3>
+                                <p>Join a network of parents and experts sharing experiences, advice, and encouragement.</p>
+                                <a href="#">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════
+             TEAM
+        ════════════════════════════════════════ -->
+        <section class="team-strip">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">The People Behind the Work</span>
+                    <h2 class="section-ttl">Meet Our Team</h2>
+                    <span class="title-bar center"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:440px;margin:16px auto 0;">Dedicated professionals driving change for mothers and children.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4 fade-up d1">
+                        <div class="team-card-new">
+                            <div class="team-photo-wrap">
+                                <img src="img\FOUNDER.jpg" alt="Dr. Donald John">
+                                <div class="team-overlay-new">
+                                    <a href=""><i class="fab fa-twitter"></i></a>
+                                    <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                    <a href=""><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="team-info-new">
+                                <h4>Angela Lumati</h4>
+                                <span>Founder</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fade-up d2">
+                        <div class="team-card-new">
+                            <div class="team-photo-wrap">
+                                <img src="img/team-2.jpg" alt="Adam Phillips">
+                                <div class="team-overlay-new">
+                                    <a href=""><i class="fab fa-twitter"></i></a>
+                                    <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                    <a href=""><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="team-info-new">
+                                <h4>Sarah Baya</h4>
+                                <span>Co-founder</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fade-up d3">
+                        <div class="team-card-new">
+                            <div class="team-photo-wrap">
+                                <img src="img\techlead.jpg" alt="Dr. Thomas Olsen">
+                                <div class="team-overlay-new">
+                                    <a href=""><i class="fab fa-twitter"></i></a>
+                                    <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                    <a href=""><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="team-info-new">
+                                <h4>Thomas Olsen</h4>
+                                <span>Digital Health &amp; Tech Lead</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fade-up d4">
+                        <div class="team-card-new">
+                            <div class="team-photo-wrap">
+                                <img src="img\COMMHA.jpg" alt="James Allen">
+                                <div class="team-overlay-new">
+                                    <a href=""><i class="fab fa-twitter"></i></a>
+                                    <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                    <a href=""><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="team-info-new">
+                                <h4>James Allen</h4>
+                                <span>Public Health Associate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════
+             GET INVOLVED CTA
+        ════════════════════════════════════════ -->
+        <section class="cta-section">
+            <div class="container fade-up">
+                <span class="eyebrow">Join Us</span>
+                <h2>Get Involved &amp; Make a Difference</h2>
+                <p>Volunteer, donate, or participate in our programs to empower families and save lives. Every contribution counts.</p>
+                <div class="cta-btns">
+                    <a href="donate.html" class="btn-gold-about">Donate Now</a>
+                    <a href="volunteer.html" style="display:inline-block;background:rgba(255,255,255,0.12);color:#fff !important;border:1.5px solid rgba(255,255,255,0.30);border-radius:28px;padding:11px 28px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.22s;">Become a Volunteer</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>456 Nyali Road, Mombasa, Kenya</p>
+                            <p><i class="fa fa-phone-alt"></i>+254 702 456 789</p>
+                            <p><i class="fa fa-envelope"></i>info@totoafya.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="">About Us</a>
+                            <a href="">Contact Us</a>
+                            <a href="">Popular Causes</a>
+                            <a href="">Upcoming Events</a>
+                            <a href="">Latest Blog</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="">Terms of use</a>
+                            <a href="">Privacy policy</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form>
+                                <input class="form-control" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">TotoAfya</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to top button -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+        <!-- Pre Loader -->
+        <div id="loader" class="show">
+            <div class="loader"></div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/parallax/parallax.min.js"></script>
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,781 @@
+/* ============================================================
+   TotoAfya — Section Styles: Services → Community Hub
+   Primary palette: Dark Navy #222831 + Gold #FDBE33
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --navy:        #222831;
+  --navy-mid:    #393E46;
+  --gold:        #FDBE33;
+  --gold-dark:   #D99E1A;
+  --gold-soft:   #FEF5D9;
+  --white:       #FFFFFF;
+  --off-white:   #F9F8F5;
+  --muted:       #6B7280;
+  --border:      rgba(34,40,49,0.10);
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --shadow-sm:   0 2px 12px rgba(34,40,49,0.07);
+  --shadow-md:   0 8px 32px rgba(34,40,49,0.13);
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:   'DM Sans', sans-serif;
+}
+
+body { font-family: var(--font-body); color: var(--navy); }
+
+/* ── Shared section header ── */
+.section-header p:first-child,
+.section-header > p {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 44px; height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+/* ── Global button ── */
+.btn-custom {
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  font-weight: 600;
+  transition: background 0.22s ease, transform 0.18s ease;
+}
+.btn-custom:hover { background: var(--gold-dark) !important; transform: translateY(-2px); }
+
+
+/* ============================================================
+   SERVICE SECTION — Photo Cards
+   ============================================================ */
+.service {
+  padding: 90px 0;
+  background: var(--off-white);
+  position: relative; overflow: hidden;
+}
+
+.service::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(253,190,51,0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.service .section-header { margin-bottom: 52px; }
+.service .section-header h2 { max-width: 520px; margin-left: auto; margin-right: auto; }
+.service-sub {
+  color: var(--muted) !important;
+  font-size: 15px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Photo card */
+.service-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-item:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+/* Photo container */
+.service-photo {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.service-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+  display: block;
+}
+
+.service-item:hover .service-photo img {
+  transform: scale(1.07);
+}
+
+/* Gradient overlay on photo */
+.service-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(34,40,49,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Badge on photo */
+.service-photo-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  z-index: 2;
+}
+
+/* Card body */
+.service-body {
+  padding: 24px 22px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.service-body p {
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 18px;
+}
+
+.btn-service {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--navy) !important;
+  border: 1.5px solid var(--gold) !important;
+  border-radius: 20px !important;
+  padding: 7px 22px;
+  background: transparent !important;
+  transition: background 0.22s ease, color 0.22s ease;
+  align-self: flex-start;
+  box-shadow: none !important;
+}
+.btn-service:hover {
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   PRENATAL SECTION
+   ============================================================ */
+.container.my-5 > .text-center.mb-5 h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  color: var(--navy); font-weight: 700; margin-bottom: 10px;
+}
+.container.my-5 > .text-center.mb-5 p { color: var(--muted); font-size: 15px; font-weight: 300; }
+
+.container.my-5 .col-lg-7 > .p-4.border.rounded {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--white); box-shadow: var(--shadow-sm); padding: 40px !important;
+}
+
+.container.my-5 .col-lg-7 h4 {
+  font-family: var(--font-display); color: var(--navy);
+  font-size: 1.1rem; font-weight: 700;
+  margin: 28px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.container.my-5 .col-lg-7 h4:first-of-type { margin-top: 0; }
+
+.container.my-5 .col-lg-7 h4::before {
+  font-family: var(--font-body);
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  background: var(--gold); color: var(--navy);
+  padding: 2px 9px; border-radius: 12px; white-space: nowrap;
+}
+.container.my-5 .col-lg-7 h4:nth-of-type(1)::before { content: 'Wks 1–12'; }
+.container.my-5 .col-lg-7 h4:nth-of-type(2)::before { content: 'Wks 13–26'; }
+.container.my-5 .col-lg-7 h4:nth-of-type(3)::before { content: 'Wks 27–40'; }
+
+.container.my-5 .col-lg-7 ul { padding-left: 0; list-style: none; }
+.container.my-5 .col-lg-7 ul li {
+  font-size: 14px; color: var(--navy); font-weight: 400;
+  padding: 5px 0 5px 24px; position: relative;
+}
+.container.my-5 .col-lg-7 ul li::before {
+  content: ''; position: absolute; left: 0; top: 13px;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
+
+/* "Baby Milestones" strong text visibility */
+.container.my-5 .col-lg-7 p strong { color: var(--navy); font-weight: 600; }
+
+.container.my-5 .col-lg-5 .p-4.border.rounded {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--white); box-shadow: var(--shadow-sm);
+}
+.container.my-5 .col-lg-5 h3 { font-family: var(--font-display); color: var(--navy); font-weight: 700; font-size: 1.2rem; margin-bottom: 24px; }
+.container.my-5 .col-lg-5 h5 { font-weight: 600; font-size: 13.5px; color: var(--navy); margin: 8px 0 4px; }
+.container.my-5 .col-lg-5 p { font-size: 12.5px; color: var(--muted); font-weight: 300; }
+
+/* Book appointment CTA */
+.container.my-5 .col-lg-5 > div[style*="FFB347"] {
+  background: var(--navy) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 40px 32px !important;
+}
+.container.my-5 .col-lg-5 > div[style*="FFB347"] h3 { font-family: var(--font-display); font-size: 1.3rem; color: #fff; margin-bottom: 10px; }
+.container.my-5 .col-lg-5 > div[style*="FFB347"] p { color: rgba(255,255,255,0.80); font-size: 14px; }
+.container.my-5 .col-lg-5 > div[style*="FFB347"] .btn-dark {
+  background: var(--gold) !important; border: none !important;
+  color: var(--navy) !important; font-weight: 700;
+  border-radius: 30px !important; padding: 10px 28px; margin-top: 8px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.container.my-5 .col-lg-5 > div[style*="FFB347"] .btn-dark:hover { background: var(--gold-dark) !important; transform: translateY(-2px); }
+
+
+/* ============================================================
+   POSTNATAL CARE SECTION
+   ============================================================ */
+.postnatal-care {
+  background: var(--off-white) !important;
+  padding: 90px 0;
+}
+
+.postnatal-care .section-header p { color: var(--gold-dark); }
+.postnatal-care .section-header h2 { color: var(--navy); }
+.postnatal-care .section-header > p:last-child {
+  color: var(--muted); font-weight: 300; font-size: 15px;
+  letter-spacing: 0; text-transform: none; max-width: 560px; margin: 0 auto;
+}
+
+.postnatal-care .service-item {
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 32px 28px !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  position: relative; overflow: hidden;
+}
+.postnatal-care .service-item::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--gold);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.3s ease;
+}
+.postnatal-care .service-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--gold) !important; }
+.postnatal-care .service-item:hover::before { transform: scaleY(1); }
+
+.postnatal-care .service-item h4 { font-family: var(--font-display); color: var(--navy); font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
+
+.postnatal-care .service-item ul { padding-left: 0; list-style: none; margin: 0; }
+.postnatal-care .service-item ul li {
+  font-size: 13.5px; color: var(--navy); font-weight: 400;
+  padding: 7px 0 7px 26px; position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.postnatal-care .service-item ul li:last-child { border-bottom: none; }
+.postnatal-care .service-item ul li::before {
+  content: '✓'; position: absolute; left: 0; top: 7px;
+  font-size: 12px; font-weight: 700; color: var(--gold-dark);
+}
+.postnatal-care .service-icon i { color: var(--gold-dark) !important; font-size: 28px; }
+
+
+/* ============================================================
+   FAQ SECTION  — navy bg, all text must be visible
+   ============================================================ */
+.faq-section {
+  background: var(--navy) !important;
+  padding: 80px 0;
+  position: relative; overflow: hidden;
+}
+.faq-section::before {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: var(--gold); opacity: 0.06; pointer-events: none;
+}
+
+/* Force overline label visible on dark bg */
+.faq-section .section-header p,
+.faq-section .section-header p:first-child { color: var(--gold) !important; }
+
+.faq-section .section-header h2 { color: var(--white) !important; }
+.faq-section .section-header h2::after { background: var(--gold); }
+
+.faq-section .accordion-item {
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+  transition: background 0.25s ease;
+}
+.faq-section .accordion-item:hover { background: rgba(255,255,255,0.10); }
+
+.faq-section .accordion-button {
+  font-weight: 500; font-size: 15px;
+  color: var(--white) !important;
+  background: transparent !important;
+  padding: 20px 24px; box-shadow: none !important;
+}
+.faq-section .accordion-button:not(.collapsed) { color: var(--gold) !important; }
+.faq-section .accordion-button::after { display: none; }
+
+.faq-section .faq-arrow { color: var(--gold); font-size: 16px; flex-shrink: 0; margin-left: 12px; }
+
+.faq-section .accordion-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.82) !important; /* FIX: was too dim */
+  font-weight: 400;
+  line-height: 1.8;
+  padding: 16px 24px 22px;
+  background: rgba(0,0,0,0.20);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+
+/* ============================================================
+   VACCINATION SECTION
+   ============================================================ */
+#vaccination {
+  background: var(--white);
+  padding: 80px 0;
+  position: relative;
+}
+
+#vaccination .text-center h2 {
+  font-family: var(--font-display); color: var(--navy);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; margin-bottom: 8px;
+}
+#vaccination .text-center > p:first-of-type {
+  font-size: 11px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold-dark);
+}
+#vaccination .text-center > p:last-of-type {
+  color: var(--muted); font-size: 15px; font-weight: 300; max-width: 540px; margin: 0 auto;
+}
+
+/* Progress card */
+#vaccination .card {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm);
+}
+#vaccination .card-title { font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+#vaccination .card-text { font-size: 13px; color: var(--navy); font-weight: 400; }
+
+#vaccination .progress { border-radius: 12px; background: var(--gold-soft); height: 12px !important; }
+#vaccination .progress-bar.bg-success {
+  background: linear-gradient(90deg, var(--navy), var(--gold)) !important;
+  border-radius: 12px;
+}
+
+/* Timeline accordion */
+#vaccineTimeline .card { border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important; margin-bottom: 8px; overflow: hidden; }
+#vaccineTimeline .card-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0; }
+#vaccineTimeline .btn-link {
+  font-weight: 500; font-size: 14.5px; color: var(--navy);
+  padding: 16px 20px; width: 100%; text-align: left; text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: color 0.2s ease;
+}
+#vaccineTimeline .btn-link:hover { color: var(--gold-dark); text-decoration: none; }
+#vaccineTimeline .card-body { padding: 16px 20px; background: var(--gold-soft); }
+#vaccineTimeline .card-body p { font-size: 13.5px; color: var(--navy); margin-bottom: 8px; }
+#vaccineTimeline .card-body strong { color: var(--navy); font-weight: 600; }
+
+/* Badges */
+.badge-success, .badge.bg-success {
+  background: var(--navy) !important; color: var(--gold) !important;
+  font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 20px;
+}
+.badge-warning, .badge.bg-warning {
+  background: var(--gold) !important; color: var(--navy) !important;
+  font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 20px;
+}
+.badge-secondary, .badge.bg-secondary {
+  background: rgba(34,40,49,0.14) !important; color: var(--navy) !important;
+  font-weight: 500; font-size: 11px; padding: 4px 10px; border-radius: 20px;
+}
+
+/* Buttons */
+.btn-primary, #vaccineTimeline .btn-primary {
+  background: var(--gold) !important; border-color: var(--gold) !important;
+  color: var(--navy) !important; border-radius: 20px !important;
+  font-size: 12px; font-weight: 700; padding: 5px 16px;
+  transition: background 0.22s ease, transform 0.18s ease;
+}
+.btn-primary:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+
+/* ── Vaccination Drive Photo Cards ── */
+.drive-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+.drive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+.drive-photo {
+  position: relative;
+  width: 100%; height: 185px; overflow: hidden;
+}
+.drive-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s ease; display: block;
+}
+.drive-card:hover .drive-photo img { transform: scale(1.06); }
+
+.drive-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(34,40,49,0.50) 100%);
+  pointer-events: none;
+}
+
+.drive-badge {
+  position: absolute;
+  bottom: 12px; right: 12px; z-index: 2;
+  background: var(--gold); color: var(--navy);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+.drive-body {
+  padding: 20px 20px 24px;
+  flex: 1; display: flex; flex-direction: column;
+}
+.drive-body h5 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 12px;
+}
+.drive-meta {
+  display: flex; flex-direction: column; gap: 5px;
+  margin-bottom: 16px; flex: 1;
+}
+.drive-meta span {
+  font-size: 12.5px; color: var(--muted); font-weight: 400;
+}
+.drive-meta i { color: var(--gold-dark); margin-right: 6px; font-size: 11px; }
+
+.btn-drive {
+  background: var(--navy) !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  font-size: 12px; font-weight: 600;
+  padding: 8px 20px;
+  align-self: flex-start;
+  transition: background 0.22s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+.btn-drive:hover { background: var(--gold) !important; color: var(--navy) !important; transform: translateY(-1px); }
+
+/* Old list-group drives — hide if still in HTML */
+#vaccination .list-group-item.d-flex { display: none !important; }
+
+#vaccination h3 { font-family: var(--font-display); color: var(--navy); font-weight: 700; font-size: 1.4rem; }
+
+
+/* ============================================================
+   CHILD DEVELOPMENT TRACKER
+   ============================================================ */
+.text-center.mb-4 h3 { font-family: var(--font-display); color: var(--navy); font-weight: 700; }
+.text-center.mb-4 p { color: var(--navy); font-size: 14px; }
+
+#developmentMilestones .card { border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important; margin-bottom: 8px; overflow: hidden; }
+#developmentMilestones .card-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0; }
+#developmentMilestones .btn-link {
+  font-weight: 600; font-size: 14.5px; color: var(--navy);
+  padding: 16px 20px; width: 100%; text-align: left; text-decoration: none;
+  transition: color 0.2s ease;
+}
+#developmentMilestones .btn-link:hover { color: var(--gold-dark); text-decoration: none; }
+#developmentMilestones .card-body { background: var(--gold-soft); padding: 16px 24px; }
+#developmentMilestones .card-body ul { list-style: none; padding: 0; margin: 0; }
+#developmentMilestones .card-body ul li {
+  font-size: 13.5px; color: var(--navy); font-weight: 400;
+  padding: 5px 0 5px 22px; position: relative;
+}
+#developmentMilestones .card-body ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold-dark); font-size: 12px; }
+
+.row .col-md-6 .card { border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important; box-shadow: var(--shadow-sm); transition: box-shadow 0.25s ease; }
+.row .col-md-6 .card:hover { box-shadow: var(--shadow-md); }
+.row .col-md-6 .card h5 { font-weight: 700; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+.row .col-md-6 .card p { font-size: 13px; color: var(--navy); font-weight: 400; }
+
+
+/* ============================================================
+   TELEHEALTH SECTION — navy bg, ensure all text visible
+   ============================================================ */
+#telehealth {
+  background: var(--navy);
+  padding: 80px 0;
+  position: relative; overflow: hidden;
+}
+#telehealth::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 60px solid var(--gold); opacity: 0.05; pointer-events: none;
+}
+#telehealth::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 280px; height: 280px; border-radius: 50%;
+  border: 40px solid var(--gold); opacity: 0.06; pointer-events: none;
+}
+
+#telehealth .text-center h2 {
+  font-family: var(--font-display); color: var(--white);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; margin-bottom: 12px;
+}
+#telehealth .text-center h2::after { background: var(--gold); margin: 12px auto 0; display: block; width: 44px; height: 3px; border-radius: 2px; content: ''; }
+#telehealth .text-center p { color: rgba(255,255,255,0.80) !important; font-weight: 300; font-size: 15px; max-width: 560px; margin: 0 auto 8px; }
+
+/* Features row */
+#telehealth .row.text-center .col-md-3 { padding: 24px 16px; transition: transform 0.22s ease; }
+#telehealth .row.text-center .col-md-3:hover { transform: translateY(-4px); }
+#telehealth .row.text-center i { color: var(--gold); display: block; margin-bottom: 12px; }
+#telehealth .row.text-center h5 { font-weight: 600; font-size: 14px; color: var(--white) !important; margin-bottom: 6px; }
+#telehealth .row.text-center p { font-size: 13px; color: rgba(255,255,255,0.75) !important; font-weight: 300; }
+
+/* Doctor cards */
+#telehealth .row.mb-5 .card {
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+  background: rgba(255,255,255,0.09);
+}
+#telehealth .row.mb-5 .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); border-color: var(--gold) !important; }
+#telehealth .row.mb-5 .card img { width: 80px !important; height: 80px !important; object-fit: cover; border: 3px solid var(--gold); margin-top: 20px; }
+#telehealth .row.mb-5 .card-title { font-weight: 700; font-size: 14.5px; color: var(--white) !important; margin-bottom: 2px; }
+#telehealth .row.mb-5 .card-text { font-size: 12.5px; color: rgba(255,255,255,0.70) !important; font-weight: 300; }
+#telehealth .row.mb-5 .text-success { color: #6fcf97 !important; font-size: 12px; font-weight: 600; }
+#telehealth .row.mb-5 .text-warning { color: var(--gold) !important; font-size: 12px; font-weight: 600; }
+#telehealth .row.mb-5 .text-muted { color: rgba(255,255,255,0.50) !important; font-size: 12px; }
+/* Star ratings */
+#telehealth .row.mb-5 p.mb-1 { color: rgba(255,255,255,0.80) !important; font-size: 12px; }
+
+#telehealth h3 { font-family: var(--font-display); color: var(--white) !important; font-weight: 700; }
+#telehealth p.card-text { color: rgba(255,255,255,0.70) !important; }
+
+#telehealth .btn-outline-primary {
+  border: 1.5px solid var(--gold) !important; color: var(--gold) !important;
+  border-radius: 24px !important; font-size: 13px; font-weight: 600;
+  padding: 8px 24px; transition: all 0.22s ease; background: transparent !important;
+}
+#telehealth .btn-outline-primary:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+/* Schedule appointment button */
+#telehealth .btn-primary {
+  background: var(--gold) !important; border-color: var(--gold) !important;
+  color: var(--navy) !important; font-weight: 700; border-radius: 24px !important;
+}
+#telehealth .btn-primary:hover { background: var(--gold-dark) !important; }
+
+
+/* ============================================================
+   COMMUNITY HUB
+   ============================================================ */
+.community-section {
+  background: var(--off-white) !important;
+  padding: 90px 0 !important;
+  position: relative; overflow: hidden;
+}
+.community-section::before {
+  content: 'COMMUNITY';
+  position: absolute; top: -20px; left: -10px;
+  font-family: var(--font-display);
+  font-size: 120px; font-weight: 700;
+  color: var(--gold); opacity: 0.04;
+  white-space: nowrap; pointer-events: none; user-select: none;
+}
+
+.community-section .section-header p:first-child { color: var(--gold-dark); }
+.community-section .section-header h2 { color: var(--navy); }
+.community-section .section-header p:last-child { color: var(--muted); font-weight: 300; font-size: 15px; max-width: 520px; margin: 0 auto; }
+
+/* Group cards */
+.community-section .card {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  background: var(--white);
+}
+.community-section .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md) !important; border-color: var(--gold) !important; }
+.community-section .card h5 { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 8px; }
+.community-section .card p { font-size: 13px; color: var(--navy); font-weight: 400; }
+.community-section .card small.text-muted { font-size: 11.5px; color: var(--gold-dark) !important; font-weight: 700; }
+
+.community-section .fa-heart.text-danger { color: #E05C5C !important; }
+.community-section .fa-users.text-primary { color: var(--navy) !important; }
+.community-section .fa-users.text-success { color: #27AE60 !important; }
+.community-section .fa-heart.text-warning { color: var(--gold-dark) !important; }
+
+.community-section h3 { font-family: var(--font-display); color: var(--navy); font-weight: 700; font-size: 1.4rem; }
+
+/* Event cards */
+.community-section .card.mb-3 { border-radius: var(--radius-sm) !important; }
+.community-section .card.mb-3 .card-body { padding: 16px 20px; }
+.community-section .card.mb-3 h5 { font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.community-section .card.mb-3 p { font-size: 12.5px; color: var(--navy); margin: 0 0 8px; font-weight: 400; }
+/* ml-2 attendance count */
+.community-section .card.mb-3 .text-muted { color: var(--muted) !important; font-size: 12px; }
+
+.community-section .badge-primary {
+  background: var(--gold-soft) !important; color: var(--gold-dark) !important;
+  border: 1px solid var(--gold); font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 700;
+}
+.community-section .badge-success {
+  background: #E8F5E9 !important; color: #1B5E20 !important;
+  border: 1px solid #A5D6A7; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 700;
+}
+
+.community-section .btn-custom {
+  background: var(--gold) !important; color: var(--navy) !important;
+  border: none !important; border-radius: 20px !important;
+  font-size: 12px; font-weight: 700; padding: 6px 18px;
+  transition: background 0.22s ease, transform 0.18s ease;
+}
+.community-section .btn-custom:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+
+/* Testimonials */
+.community-section .testimonial-item {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--white) !important;
+  position: relative; transition: box-shadow 0.25s ease;
+}
+.community-section .testimonial-item:hover { box-shadow: var(--shadow-sm) !important; }
+.community-section .testimonial-item::before {
+  content: '\201C';
+  font-family: var(--font-display); font-size: 72px;
+  color: var(--gold); opacity: 0.30;
+  position: absolute; top: -10px; left: 16px; line-height: 1; pointer-events: none;
+}
+.community-section .testimonial-item p { font-size: 14px; color: var(--navy); font-weight: 400; line-height: 1.8; font-style: italic; padding-top: 12px; margin-bottom: 12px; }
+.community-section .testimonial-item strong { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+.community-section .testimonial-item small { font-size: 12px; color: var(--gold-dark); font-weight: 600; }
+
+/* Resources list */
+.community-section .list-group { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+.community-section .list-group-item {
+  border: none; border-bottom: 1px solid var(--border) !important;
+  font-size: 14px; color: var(--navy); font-weight: 500;
+  padding: 14px 20px; background: var(--white); transition: background 0.2s ease;
+}
+.community-section .list-group-item:last-child { border-bottom: none !important; }
+.community-section .list-group-item:hover { background: var(--gold-soft); }
+.community-section .list-group-item span { font-size: 12.5px; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.3px; }
+
+/* Newsletter — navy bg */
+.community-section .newsletter-box {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--navy) !important;
+  padding: 40px !important;
+}
+.community-section .newsletter-box h3 { font-family: var(--font-display); color: var(--white) !important; font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; }
+.community-section .newsletter-box p { font-size: 14px; color: rgba(255,255,255,0.80) !important; font-weight: 300; margin-bottom: 20px; }
+.community-section .newsletter-box small { font-size: 12px; color: rgba(255,255,255,0.45) !important; }
+
+.community-section .newsletter-box .form-control {
+  border: 1.5px solid rgba(255,255,255,0.18);
+  border-radius: 24px !important; padding: 10px 18px;
+  font-size: 14px; color: var(--white) !important;
+  background: rgba(255,255,255,0.10);
+  transition: border-color 0.2s ease;
+}
+.community-section .newsletter-box .form-control::placeholder { color: rgba(255,255,255,0.45) !important; }
+.community-section .newsletter-box .form-control:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(253,190,51,0.18); outline: none;
+  background: rgba(255,255,255,0.14);
+}
+
+.community-section .newsletter-box .btn-custom {
+  border-radius: 24px; padding: 11px 0;
+  font-size: 14px; font-weight: 700;
+  background: var(--gold) !important; color: var(--navy) !important;
+  border: none; width: 100%; transition: background 0.22s ease;
+}
+.community-section .newsletter-box .btn-custom:hover { background: var(--gold-dark) !important; }
+
+/* View All Events link */
+.community-section a.btn-custom { display: inline-block; padding: 9px 26px; font-size: 13px; }
+
+
+/* ============================================================
+   DONATE SECTION — untouched (no styles here on purpose)
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .service, .postnatal-care, #vaccination, #telehealth, .community-section { padding: 56px 0; }
+  .service-photo { height: 160px; }
+  .drive-photo { height: 150px; }
+  .container.my-5 .col-lg-7 > .p-4 { padding: 24px !important; }
+  .community-section .newsletter-box { padding: 28px 20px !important; }
+  #telehealth .row.mb-5 .card img { width: 64px !important; height: 64px !important; }
+  .faq-section::before { display: none; }
+  .community-section::before { display: none; }
+}
+

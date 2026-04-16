@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TOTOAFYA — Blog</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Health blog for mothers and families" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <!-- Sections Stylesheet -->
+        <link href="css/totoafya-sections.css" rel="stylesheet">
+
+        <style>
+        :root {
+            --navy:      #222831;
+            --navy-mid:  #393E46;
+            --gold:      #FDBE33;
+            --gold-dark: #D99E1A;
+            --gold-soft: #FEF5D9;
+            --white:     #FFFFFF;
+            --off-white: #F9F8F5;
+            --muted:     #6B7280;
+            --border:    rgba(34,40,49,0.10);
+            --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+            --sh-sm: 0 2px 12px rgba(34,40,49,0.07);
+            --sh-md: 0 8px 32px rgba(34,40,49,0.12);
+            --font-d: 'Playfair Display', Georgia, serif;
+            --font-b: 'DM Sans', sans-serif;
+        }
+
+        .blog-page { font-family: var(--font-b); }
+
+        /* ── Shared ── */
+        .eyebrow {
+            font-size: 11px; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold-dark);
+            display: block; margin-bottom: 8px;
+        }
+        .section-ttl {
+            font-family: var(--font-d);
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 0;
+        }
+        .title-bar {
+            display: block; width: 44px; height: 3px;
+            background: var(--gold); border-radius: 2px; margin-top: 10px;
+        }
+        .title-bar.center { margin-left: auto; margin-right: auto; }
+
+        /* ════════════════════════════
+           FEATURED POST
+        ════════════════════════════ */
+        .blog-featured { padding: 88px 0 0; background: var(--off-white); }
+
+        .featured-post {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            display: flex; flex-direction: row;
+            transition: box-shadow 0.3s ease;
+        }
+        .featured-post:hover { box-shadow: var(--sh-md); }
+
+        .featured-post .fp-photo {
+            position: relative; width: 55%; min-height: 420px; overflow: hidden; flex-shrink: 0;
+        }
+        .featured-post .fp-photo img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.45s ease; display: block;
+        }
+        .featured-post:hover .fp-photo img { transform: scale(1.04); }
+        .featured-post .fp-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent 60%, rgba(34,40,49,0.15) 100%);
+            pointer-events: none;
+        }
+
+        .fp-category {
+            position: absolute; top: 20px; left: 20px; z-index: 2;
+            background: var(--gold); color: var(--navy);
+            font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+        }
+
+        .featured-post .fp-body {
+            padding: 44px 40px; display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .fp-body .featured-label {
+            font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--gold-dark);
+            display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+        }
+        .fp-body .featured-label::before {
+            content: ''; display: block; width: 28px; height: 2px; background: var(--gold);
+        }
+
+        .fp-body h2 {
+            font-family: var(--font-d); font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 16px;
+        }
+        .fp-body h2 a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .fp-body h2 a:hover { color: var(--gold-dark); }
+
+        .fp-body p {
+            font-size: 14.5px; color: var(--muted); font-weight: 300;
+            line-height: 1.8; margin-bottom: 24px;
+        }
+
+        .fp-meta {
+            display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+        }
+        .fp-meta span {
+            font-size: 12px; color: var(--muted); font-weight: 400;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .fp-meta i { color: var(--gold-dark); font-size: 11px; }
+        .fp-meta a { color: var(--navy); font-weight: 600; text-decoration: none; }
+        .fp-meta a:hover { color: var(--gold-dark); }
+
+        .btn-read-more {
+            display: inline-block; background: var(--navy); color: var(--white) !important;
+            border: none; border-radius: 24px; padding: 11px 26px;
+            font-size: 13px; font-weight: 600; text-decoration: none;
+            transition: background 0.22s, transform 0.18s; align-self: flex-start;
+        }
+        .btn-read-more:hover { background: var(--gold); color: var(--navy) !important; transform: translateY(-2px); text-decoration: none; }
+
+        /* ════════════════════════════
+           CATEGORY FILTER PILLS
+        ════════════════════════════ */
+        .blog-filters {
+            padding: 40px 0 0; background: var(--off-white);
+        }
+        .filter-pills {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        }
+        .filter-pill {
+            font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+            padding: 8px 20px; border-radius: 24px; cursor: pointer;
+            border: 1.5px solid var(--border); color: var(--navy);
+            background: var(--white); transition: all 0.22s ease;
+            text-decoration: none; display: inline-block;
+        }
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--navy); color: var(--gold) !important;
+            border-color: var(--navy); text-decoration: none;
+        }
+
+        /* ════════════════════════════
+           BLOG GRID
+        ════════════════════════════ */
+        .blog-grid {
+            padding: 52px 0 88px; background: var(--off-white);
+        }
+
+        .blog-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            overflow: hidden;
+            display: flex; flex-direction: column; height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--sh-md);
+            border-color: var(--gold);
+        }
+
+        .blog-card-photo {
+            position: relative; height: 200px; overflow: hidden;
+        }
+        .blog-card-photo img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.45s ease; display: block;
+        }
+        .blog-card:hover .blog-card-photo img { transform: scale(1.07); }
+        .blog-card-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 45%, rgba(34,40,49,0.48) 100%);
+            pointer-events: none;
+        }
+
+        .blog-cat-badge {
+            position: absolute; top: 12px; left: 12px; z-index: 2;
+            background: var(--gold); color: var(--navy);
+            font-size: 10px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+        }
+
+        .read-time {
+            position: absolute; bottom: 12px; right: 12px; z-index: 2;
+            background: rgba(34,40,49,0.80); color: rgba(255,255,255,0.90);
+            font-size: 10px; font-weight: 500;
+            padding: 3px 10px; border-radius: 20px;
+        }
+
+        .blog-card-body {
+            padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column;
+        }
+        .blog-card-body h3 {
+            font-family: var(--font-d); font-size: 1rem; font-weight: 700;
+            color: var(--navy); line-height: 1.4; margin-bottom: 10px;
+        }
+        .blog-card-body h3 a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .blog-card-body h3 a:hover { color: var(--gold-dark); }
+
+        .blog-card-body p {
+            font-size: 13px; color: var(--muted); font-weight: 300;
+            line-height: 1.75; flex: 1; margin-bottom: 18px;
+        }
+
+        .blog-card-meta {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .blog-card-meta span {
+            font-size: 11.5px; color: var(--muted); font-weight: 400;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .blog-card-meta i { color: var(--gold-dark); font-size: 10px; }
+        .blog-card-meta a { color: var(--navy); font-weight: 600; text-decoration: none; }
+        .blog-card-meta a:hover { color: var(--gold-dark); }
+
+        /* Author avatar */
+        .author-avatar {
+            width: 28px; height: 28px; border-radius: 50%;
+            object-fit: cover; border: 2px solid var(--gold-soft);
+            flex-shrink: 0;
+        }
+
+        /* ════════════════════════════
+           SIDEBAR
+        ════════════════════════════ */
+        .blog-sidebar-section { padding: 52px 0 88px; background: var(--off-white); }
+
+        .sidebar-widget {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 28px 24px;
+            margin-bottom: 24px;
+        }
+        .sidebar-widget h4 {
+            font-family: var(--font-d); font-size: 1.05rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 18px;
+            padding-bottom: 12px; border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+
+        /* Search */
+        .sidebar-search {
+            display: flex; gap: 0; overflow: hidden;
+            border: 1.5px solid var(--border); border-radius: 24px;
+        }
+        .sidebar-search input {
+            flex: 1; border: none; outline: none;
+            padding: 10px 16px; font-size: 13px;
+            font-family: var(--font-b); color: var(--navy); background: var(--white);
+        }
+        .sidebar-search button {
+            background: var(--gold); border: none; padding: 10px 16px;
+            color: var(--navy); border-radius: 0 24px 24px 0; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sidebar-search button:hover { background: var(--gold-dark); }
+
+        /* Categories */
+        .cat-list { list-style: none; padding: 0; margin: 0; }
+        .cat-list li {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 0; border-bottom: 1px solid var(--border);
+            font-size: 13.5px; transition: padding-left 0.2s;
+        }
+        .cat-list li:last-child { border-bottom: none; }
+        .cat-list li:hover { padding-left: 6px; }
+        .cat-list li a { color: var(--navy); font-weight: 400; text-decoration: none; transition: color 0.2s; }
+        .cat-list li a:hover { color: var(--gold-dark); }
+        .cat-list .cat-count {
+            background: var(--gold-soft); color: var(--gold-dark);
+            font-size: 10px; font-weight: 700;
+            padding: 2px 8px; border-radius: 12px;
+        }
+
+        /* Recent posts */
+        .recent-post {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 10px 0; border-bottom: 1px solid var(--border);
+        }
+        .recent-post:last-child { border-bottom: none; }
+        .recent-post img {
+            width: 64px; height: 64px; border-radius: var(--r-sm);
+            object-fit: cover; flex-shrink: 0;
+        }
+        .recent-post-info h6 {
+            font-size: 12.5px; font-weight: 600; color: var(--navy);
+            line-height: 1.4; margin-bottom: 4px;
+        }
+        .recent-post-info h6 a { color: inherit; text-decoration: none; }
+        .recent-post-info h6 a:hover { color: var(--gold-dark); }
+        .recent-post-info span { font-size: 11px; color: var(--muted); }
+
+        /* Tags */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-size: 11.5px; font-weight: 500;
+            padding: 5px 14px; border-radius: 20px;
+            border: 1.5px solid var(--border); color: var(--navy);
+            text-decoration: none; transition: all 0.2s;
+        }
+        .tag:hover {
+            background: var(--navy); color: var(--gold) !important;
+            border-color: var(--navy); text-decoration: none;
+        }
+
+        /* Newsletter widget */
+        .newsletter-widget {
+            background: var(--navy) !important;
+            border-color: var(--navy) !important;
+        }
+        .newsletter-widget h4 { color: var(--gold) !important; border-color: var(--gold-dark) !important; }
+        .newsletter-widget p { font-size: 13px; color: rgba(255,255,255,0.72); font-weight: 300; margin-bottom: 16px; }
+        .newsletter-widget input {
+            width: 100%; border: 1.5px solid rgba(255,255,255,0.15);
+            border-radius: 24px; padding: 10px 16px;
+            font-size: 13px; color: var(--white); background: rgba(255,255,255,0.10);
+            outline: none; margin-bottom: 10px; font-family: var(--font-b);
+        }
+        .newsletter-widget input::placeholder { color: rgba(255,255,255,0.42); }
+        .newsletter-widget input:focus { border-color: var(--gold); }
+        .newsletter-widget button {
+            width: 100%; background: var(--gold); color: var(--navy);
+            border: none; border-radius: 24px; padding: 10px;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            transition: background 0.22s;
+        }
+        .newsletter-widget button:hover { background: var(--gold-dark); }
+
+        /* ════════════════════════════
+           PAGINATION
+        ════════════════════════════ */
+        .blog-pagination { padding-bottom: 60px; background: var(--off-white); }
+        .blog-pagination .pagination .page-item .page-link {
+            font-family: var(--font-b); font-size: 13px; font-weight: 600;
+            color: var(--navy); border: 1.5px solid var(--border);
+            padding: 8px 16px; margin: 0 3px; border-radius: var(--r-sm) !important;
+            transition: all 0.2s ease;
+        }
+        .blog-pagination .pagination .page-item .page-link:hover {
+            background: var(--gold); border-color: var(--gold); color: var(--navy);
+        }
+        .blog-pagination .pagination .page-item.active .page-link {
+            background: var(--navy); border-color: var(--navy); color: var(--gold);
+        }
+        .blog-pagination .pagination .page-item.disabled .page-link {
+            color: var(--muted); border-color: var(--border);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.65s ease both; }
+        .d1 { animation-delay: 0.10s; }
+        .d2 { animation-delay: 0.20s; }
+        .d3 { animation-delay: 0.30s; }
+        .d4 { animation-delay: 0.40s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 991px) {
+            .featured-post { flex-direction: column; }
+            .featured-post .fp-photo { width: 100%; min-height: 260px; }
+            .featured-post .fp-body { padding: 28px 24px; }
+        }
+        @media (max-width: 767px) {
+            .blog-featured, .blog-grid, .blog-sidebar-section { padding-top: 56px; padding-bottom: 56px; }
+        }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p>+123 456 7890</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href=""><i class="fab fa-twitter"></i></a>
+                                <a href=""><i class="fab fa-facebook-f"></i></a>
+                                <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                <a href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">TOTOAFYA</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="causes.html" class="nav-item nav-link">Causes</a>
+                        <a href="event.html" class="nav-item nav-link">Events</a>
+                        <a href="blog.html" class="nav-item nav-link active">Blog</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="single.html" class="dropdown-item">Detail Page</a>
+                                <a href="service.html" class="dropdown-item">What We Do</a>
+                                <a href="team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>Our Blog</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+
+        <div class="blog-page">
+
+        <!-- ══════════════════════════════
+             FEATURED POST
+        ══════════════════════════════ -->
+        <section class="blog-featured">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">TotoAfya Blog</span>
+                    <h2 class="section-ttl">Latest news &amp; articles for mothers and families</h2>
+                    <span class="title-bar center"></span>
+                </div>
+
+                <div class="featured-post fade-up d1">
+                    <div class="fp-photo">
+                        <img src="img\motherandbaby.jpg" alt="Prenatal Vitamins">
+                        <span class="fp-category">Prenatal Care</span>
+                    </div>
+                    <div class="fp-body">
+                        <span class="featured-label">Featured Article</span>
+                        <h2><a href="#">The Critical Role of Prenatal Vitamins in Fetal Development</a></h2>
+                        <div class="fp-meta">
+                            <span><i class="fa fa-user"></i><a href="#">Dr. Sarah Mensah</a></span>
+                            <span><i class="fa fa-calendar"></i> March 10, 2024</span>
+                            <span><i class="fa fa-clock"></i> 8 min read</span>
+                        </div>
+                        <p>Understanding which vitamins are essential during pregnancy and how they contribute to your baby's healthy development. A comprehensive guide for every expecting mother — from folic acid and iron to omega-3s and vitamin D.</p>
+                        <a href="#" class="btn-read-more">Read Article</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════
+             CATEGORY FILTERS
+        ══════════════════════════════ -->
+        <section class="blog-filters">
+            <div class="container">
+                <div class="filter-pills fade-up">
+                    <a href="#" class="filter-pill active">All Posts</a>
+                    <a href="#" class="filter-pill">Prenatal Care</a>
+                    <a href="#" class="filter-pill">Postnatal</a>
+                    <a href="#" class="filter-pill">Vaccination</a>
+                    <a href="#" class="filter-pill">Child Development</a>
+                    <a href="#" class="filter-pill">Mental Health</a>
+                    <a href="#" class="filter-pill">Nutrition</a>
+                    <a href="#" class="filter-pill">Telehealth</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════
+             BLOG GRID + SIDEBAR
+        ══════════════════════════════ -->
+        <section class="blog-sidebar-section">
+            <div class="container">
+                <div class="row">
+
+                    <!-- ── Blog Grid (left 8 cols) ── -->
+                    <div class="col-lg-8">
+                        <div class="row">
+
+                            <!-- Post 1 -->
+                            <div class="col-md-6 mb-4 fade-up d1">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600&q=80" alt="Vaccination Schedule">
+                                        <span class="blog-cat-badge">Vaccination</span>
+                                        <span class="read-time">6 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">Complete Vaccination Schedule for Children: 2024 WHO Guidelines</a></h3>
+                                        <p>Updated immunization schedule following the latest WHO recommendations for children from birth to 6 years of age.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Dr. James Okonkwo</a></span>
+                                            <span><i class="fa fa-calendar"></i> Mar 8, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 2 -->
+                            <div class="col-md-6 mb-4 fade-up d2">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80" alt="Postpartum Depression">
+                                        <span class="blog-cat-badge">Mental Health</span>
+                                        <span class="read-time">7 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">Recognizing the Signs of Postpartum Depression: When to Seek Help</a></h3>
+                                        <p>Postpartum depression affects 1 in 7 new mothers. Learn to recognize the symptoms and understand your treatment options.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Dr. Ama Boateng</a></span>
+                                            <span><i class="fa fa-calendar"></i> Mar 5, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 3 -->
+                            <div class="col-md-6 mb-4 fade-up d1">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="img\nutrition2.jpg" alt="Breastfeeding Tips">
+                                        <span class="blog-cat-badge">Postnatal</span>
+                                        <span class="read-time">10 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">Breastfeeding in the First Month: Tips for New Mothers</a></h3>
+                                        <p>Practical advice for establishing breastfeeding, dealing with common challenges, and ensuring your baby is getting enough milk.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Nurse Grace Asante</a></span>
+                                            <span><i class="fa fa-calendar"></i> Mar 2, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 4 -->
+                            <div class="col-md-6 mb-4 fade-up d2">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80" alt="Telehealth for Mothers">
+                                        <span class="blog-cat-badge">Telehealth</span>
+                                        <span class="read-time">5 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">How Telehealth is Transforming Maternal Care in Rural Africa</a></h3>
+                                        <p>Virtual consultations are closing the healthcare gap for mothers in remote areas — here is how TotoAfya is leading that charge.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Adam Phillips</a></span>
+                                            <span><i class="fa fa-calendar"></i> Feb 28, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 5 -->
+                            <div class="col-md-6 mb-4 fade-up d1">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Child Milestones">
+                                        <span class="blog-cat-badge">Child Development</span>
+                                        <span class="read-time">6 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">Key Developmental Milestones in the First Year of Life</a></h3>
+                                        <p>From lifting their head at 3 months to saying first words at 12 — a month-by-month guide to your baby's developmental journey.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Dr. Donald John</a></span>
+                                            <span><i class="fa fa-calendar"></i> Feb 22, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Post 6 -->
+                            <div class="col-md-6 mb-4 fade-up d2">
+                                <div class="blog-card">
+                                    <div class="blog-card-photo">
+                                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Nutrition in Pregnancy">
+                                        <span class="blog-cat-badge">Nutrition</span>
+                                        <span class="read-time">9 min read</span>
+                                    </div>
+                                    <div class="blog-card-body">
+                                        <h3><a href="#">Eating Well During Pregnancy: A Trimester-by-Trimester Guide</a></h3>
+                                        <p>What to eat, what to avoid, and how to handle cravings — practical nutritional guidance for each stage of your pregnancy.</p>
+                                        <div class="blog-card-meta">
+                                            <span><i class="fa fa-user"></i><a href="#">Dr. Thomas Olsen</a></span>
+                                            <span><i class="fa fa-calendar"></i> Feb 18, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="blog-pagination mt-2">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <!-- ── Sidebar (right 4 cols) ── -->
+                    <div class="col-lg-4 mt-4 mt-lg-0 fade-up d2">
+
+                        <!-- Search -->
+                        <div class="sidebar-widget">
+                            <h4>Search</h4>
+                            <div class="sidebar-search">
+                                <input type="text" placeholder="Search articles...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="sidebar-widget">
+                            <h4>Categories</h4>
+                            <ul class="cat-list">
+                                <li><a href="#">Prenatal Care</a><span class="cat-count">12</span></li>
+                                <li><a href="#">Postnatal</a><span class="cat-count">8</span></li>
+                                <li><a href="#">Vaccination</a><span class="cat-count">6</span></li>
+                                <li><a href="#">Child Development</a><span class="cat-count">10</span></li>
+                                <li><a href="#">Mental Health</a><span class="cat-count">7</span></li>
+                                <li><a href="#">Nutrition</a><span class="cat-count">9</span></li>
+                                <li><a href="#">Telehealth</a><span class="cat-count">5</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Recent Posts -->
+                        <div class="sidebar-widget">
+                            <h4>Recent Posts</h4>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=120&q=80" alt="Prenatal Vitamins">
+                                <div class="recent-post-info">
+                                    <h6><a href="#">The Critical Role of Prenatal Vitamins in Fetal Development</a></h6>
+                                    <span>March 10, 2024</span>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=120&q=80" alt="Vaccination">
+                                <div class="recent-post-info">
+                                    <h6><a href="#">Complete Vaccination Schedule: 2024 WHO Guidelines</a></h6>
+                                    <span>March 8, 2024</span>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=120&q=80" alt="Postpartum">
+                                <div class="recent-post-info">
+                                    <h6><a href="#">Recognizing Postpartum Depression: When to Seek Help</a></h6>
+                                    <span>March 5, 2024</span>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="\img\nutrition2.jpg" alt="Breastfeeding">
+                                <div class="recent-post-info">
+                                    <h6><a href="#">Breastfeeding in the First Month: Tips for New Mothers</a></h6>
+                                    <span>March 2, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="sidebar-widget">
+                            <h4>Tags</h4>
+                            <div class="tag-cloud">
+                                <a href="#" class="tag">Pregnancy</a>
+                                <a href="#" class="tag">Newborn</a>
+                                <a href="#" class="tag">Vaccination</a>
+                                <a href="#" class="tag">Breastfeeding</a>
+                                <a href="#" class="tag">Nutrition</a>
+                                <a href="#" class="tag">Mental Health</a>
+                                <a href="#" class="tag">SDG3</a>
+                                <a href="#" class="tag">Telehealth</a>
+                                <a href="#" class="tag">Midwifery</a>
+                                <a href="#" class="tag">Child Health</a>
+                                <a href="#" class="tag">Postnatal</a>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter -->
+                        <div class="sidebar-widget newsletter-widget">
+                            <h4>Newsletter</h4>
+                            <p>Get weekly health tips, articles, and community highlights delivered directly to your inbox.</p>
+                            <input type="email" placeholder="Enter your email">
+                            <button>Subscribe Now</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        </div><!-- end blog-page -->
+
+
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>456 Nyali Road, Mombasa, Kenya</p>
+                            <p><i class="fa fa-phone-alt"></i>+254 702 456 789</p>
+                            <p><i class="fa fa-envelope"></i>info@totoafya.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="">About Us</a>
+                            <a href="">Contact Us</a>
+                            <a href="">Popular Causes</a>
+                            <a href="">Upcoming Events</a>
+                            <a href="">Latest Blog</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="">Terms of use</a>
+                            <a href="">Privacy policy</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form>
+                                <input class="form-control" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">TotoAfya</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to top button -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+        <!-- Pre Loader -->
+        <div id="loader" class="show">
+            <div class="loader"></div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/parallax/parallax.min.js"></script>
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

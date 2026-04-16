@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TOTOAFYA — Upcoming Events</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free Website Template" name="keywords">
+        <meta content="Free Website Template" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <!-- Sections Stylesheet -->
+        <link href="css/totoafya-sections.css" rel="stylesheet">
+
+        <style>
+        :root {
+            --navy:      #222831;
+            --navy-mid:  #393E46;
+            --gold:      #FDBE33;
+            --gold-dark: #D99E1A;
+            --gold-soft: #FEF5D9;
+            --white:     #FFFFFF;
+            --off-white: #F9F8F5;
+            --muted:     #6B7280;
+            --border:    rgba(34,40,49,0.10);
+            --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+            --sh-sm: 0 2px 12px rgba(34,40,49,0.07);
+            --sh-md: 0 8px 32px rgba(34,40,49,0.12);
+            --font-d: 'Playfair Display', Georgia, serif;
+            --font-b: 'DM Sans', sans-serif;
+        }
+
+        .events-page { font-family: var(--font-b); }
+
+        /* ── Shared ── */
+        .eyebrow {
+            font-size: 11px; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold-dark);
+            display: block; margin-bottom: 8px;
+        }
+        .section-ttl {
+            font-family: var(--font-d);
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 0;
+        }
+        .section-ttl-light {
+            font-family: var(--font-d);
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0;
+        }
+        .title-bar {
+            display: block; width: 44px; height: 3px;
+            background: var(--gold); border-radius: 2px; margin-top: 10px;
+        }
+        .title-bar.center { margin-left: auto; margin-right: auto; }
+
+        /* ── Featured Events (the two big ones from homepage) ── */
+        .featured-events {
+            padding: 88px 0; background: var(--off-white);
+            position: relative; overflow: hidden;
+        }
+        .featured-events::before {
+            content: '';
+            position: absolute; top: -80px; right: -80px;
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(253,190,51,0.13) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .feat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+        }
+        .feat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sh-md);
+            border-color: var(--gold);
+        }
+
+        .feat-photo {
+            position: relative; height: 260px; overflow: hidden;
+        }
+        .feat-photo img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.45s ease; display: block;
+        }
+        .feat-card:hover .feat-photo img { transform: scale(1.06); }
+        .feat-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, rgba(34,40,49,0.72) 100%);
+            pointer-events: none;
+        }
+
+        /* Date badge sits over the photo */
+        .feat-date-badge {
+            position: absolute; bottom: 18px; left: 18px; z-index: 2;
+            background: var(--gold); color: var(--navy);
+            border-radius: var(--r-sm);
+            padding: 8px 14px; text-align: center; line-height: 1.2;
+        }
+        .feat-date-badge .day {
+            font-family: var(--font-d); font-size: 28px; font-weight: 700;
+            display: block;
+        }
+        .feat-date-badge .month {
+            font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; display: block;
+        }
+
+        .feat-category {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            background: var(--navy); color: var(--gold);
+            font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+        }
+
+        .feat-body {
+            padding: 26px 26px 30px; flex: 1; display: flex; flex-direction: column;
+        }
+        .feat-body h3 {
+            font-family: var(--font-d); font-size: 1.25rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 12px;
+        }
+        .feat-body p {
+            font-size: 14px; color: var(--muted); font-weight: 300;
+            line-height: 1.8; flex: 1; margin-bottom: 18px;
+        }
+
+        .feat-meta {
+            display: flex; flex-wrap: wrap; gap: 14px;
+            margin-bottom: 20px;
+        }
+        .feat-meta span {
+            font-size: 12.5px; color: var(--navy); font-weight: 500;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .feat-meta i { color: var(--gold-dark); font-size: 12px; }
+
+        .btn-feat-join {
+            display: inline-block; background: var(--navy); color: var(--white) !important;
+            border: none; border-radius: 24px; padding: 11px 28px;
+            font-size: 13px; font-weight: 600; text-decoration: none;
+            transition: background 0.22s, transform 0.18s; align-self: flex-start;
+        }
+        .btn-feat-join:hover { background: var(--gold); color: var(--navy) !important; transform: translateY(-2px); text-decoration: none; }
+
+        /* ── Community Events (the 3 from homepage community hub) ── */
+        .community-events {
+            padding: 88px 0; background: var(--white);
+        }
+
+        .comm-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            height: 100%;
+            position: relative;
+        }
+        .comm-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--sh-md);
+            border-color: var(--gold);
+        }
+        .comm-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.32s ease;
+        }
+        .comm-card:hover::before { transform: scaleX(1); }
+
+        .comm-photo {
+            position: relative; height: 200px; overflow: hidden;
+        }
+        .comm-photo img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.45s ease; display: block;
+        }
+        .comm-card:hover .comm-photo img { transform: scale(1.07); }
+        .comm-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(34,40,49,0.55) 100%);
+            pointer-events: none;
+        }
+
+        .comm-type-badge {
+            position: absolute; top: 12px; left: 12px; z-index: 2;
+            font-size: 10px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; padding: 4px 11px; border-radius: 20px;
+        }
+        .comm-type-badge.virtual {
+            background: var(--gold-soft); color: var(--gold-dark);
+            border: 1px solid var(--gold);
+        }
+        .comm-type-badge.in-person {
+            background: rgba(34,40,49,0.85); color: #fff;
+        }
+
+        .comm-body {
+            padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column;
+        }
+        .comm-body h3 {
+            font-family: var(--font-d); font-size: 1.05rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 8px;
+        }
+        .comm-meta {
+            display: flex; flex-direction: column; gap: 4px;
+            margin-bottom: 14px;
+        }
+        .comm-meta span {
+            font-size: 12.5px; color: var(--muted); font-weight: 400;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .comm-meta i { color: var(--gold-dark); font-size: 11px; width: 12px; }
+
+        .comm-attending {
+            font-size: 12px; color: var(--navy); font-weight: 600;
+            background: var(--gold-soft); border-radius: 20px;
+            padding: 3px 10px; display: inline-block; margin-bottom: 16px;
+        }
+
+        .btn-comm-join {
+            display: inline-block; background: var(--gold); color: var(--navy) !important;
+            border: none; border-radius: 20px; padding: 9px 22px;
+            font-size: 12px; font-weight: 700; text-decoration: none;
+            transition: background 0.22s, transform 0.18s; align-self: flex-start;
+            margin-top: auto;
+        }
+        .btn-comm-join:hover { background: var(--gold-dark); transform: translateY(-1px); text-decoration: none; }
+
+        /* ── Vaccination Drives (from homepage #vaccination) ── */
+        .vacc-drives {
+            padding: 88px 0; background: var(--off-white);
+        }
+
+        .drive-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%; display: flex; flex-direction: column;
+        }
+        .drive-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sh-md);
+            border-color: var(--gold);
+        }
+        .drive-photo {
+            position: relative; height: 185px; overflow: hidden;
+        }
+        .drive-photo img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s ease; display: block;
+        }
+        .drive-card:hover .drive-photo img { transform: scale(1.06); }
+        .drive-photo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(34,40,49,0.50) 100%);
+            pointer-events: none;
+        }
+        .drive-badge {
+            position: absolute; bottom: 12px; right: 12px; z-index: 2;
+            background: var(--gold); color: var(--navy);
+            font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+            padding: 4px 10px; border-radius: 20px;
+        }
+        .drive-body {
+            padding: 20px 20px 24px; flex: 1; display: flex; flex-direction: column;
+        }
+        .drive-body h5 {
+            font-family: var(--font-d); font-size: 1rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 12px;
+        }
+        .drive-meta {
+            display: flex; flex-direction: column; gap: 5px;
+            margin-bottom: 16px; flex: 1;
+        }
+        .drive-meta span {
+            font-size: 12.5px; color: var(--muted); font-weight: 400;
+        }
+        .drive-meta i { color: var(--gold-dark); margin-right: 6px; font-size: 11px; }
+
+        .btn-drive {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border: none !important;
+            border-radius: 20px !important;
+            font-size: 12px; font-weight: 600;
+            padding: 8px 20px; align-self: flex-start;
+            transition: background 0.22s, transform 0.18s; cursor: pointer;
+        }
+        .btn-drive:hover { background: var(--gold) !important; color: var(--navy) !important; transform: translateY(-1px); }
+
+        /* ── CTA ── */
+        .events-cta {
+            padding: 88px 0; background: var(--navy);
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .events-cta::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=40') center/cover no-repeat;
+            opacity: 0.08;
+        }
+        .events-cta::after {
+            content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 500px; border-radius: 50%;
+            border: 80px solid var(--gold); opacity: 0.05; pointer-events: none;
+        }
+        .events-cta .container { position: relative; z-index: 2; }
+        .events-cta .eyebrow { color: var(--gold); }
+        .events-cta h2 {
+            font-family: var(--font-d);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 700; color: var(--white); margin: 12px 0 16px;
+        }
+        .events-cta p {
+            font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 300;
+            max-width: 500px; margin: 0 auto 36px; line-height: 1.8;
+        }
+        .cta-btns { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+        .btn-cta-gold {
+            display: inline-block; background: var(--gold); color: var(--navy) !important;
+            border: none; border-radius: 28px; padding: 12px 30px;
+            font-size: 13.5px; font-weight: 700; text-decoration: none;
+            transition: background 0.22s, transform 0.18s;
+        }
+        .btn-cta-gold:hover { background: var(--gold-dark); transform: translateY(-2px); text-decoration: none; }
+        .btn-cta-outline {
+            display: inline-block;
+            background: rgba(255,255,255,0.10); color: #fff !important;
+            border: 1.5px solid rgba(255,255,255,0.30); border-radius: 28px;
+            padding: 12px 30px; font-size: 13.5px; font-weight: 600;
+            text-decoration: none; transition: background 0.22s, transform 0.18s;
+        }
+        .btn-cta-outline:hover { background: rgba(255,255,255,0.20); transform: translateY(-2px); text-decoration: none; }
+
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.65s ease both; }
+        .d1 { animation-delay: 0.10s; }
+        .d2 { animation-delay: 0.20s; }
+        .d3 { animation-delay: 0.30s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 767px) {
+            .featured-events, .community-events, .vacc-drives, .events-cta { padding: 56px 0; }
+            .feat-photo { height: 200px; }
+        }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p>+123 456 7890</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href=""><i class="fab fa-twitter"></i></a>
+                                <a href=""><i class="fab fa-facebook-f"></i></a>
+                                <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                <a href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">TOTOAFYA</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="causes.html" class="nav-item nav-link">Causes</a>
+                        <a href="event.html" class="nav-item nav-link active">Events</a>
+                        <a href="blog.html" class="nav-item nav-link">Blog</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="single.html" class="dropdown-item">Detail Page</a>
+                                <a href="service.html" class="dropdown-item">What We Do</a>
+                                <a href="team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>Upcoming Events</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+
+        <div class="events-page">
+
+        <!-- ══════════════════════════════════════
+             FEATURED EVENTS (from homepage event section)
+        ══════════════════════════════════════ -->
+        <section class="featured-events">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">Upcoming Events</span>
+                    <h2 class="section-ttl">Be ready for our upcoming health events</h2>
+                    <span class="title-bar center"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:500px;margin:14px auto 0;">Join us at these flagship events championing maternal and child health across the region.</p>
+                </div>
+
+                <div class="row">
+
+                    <!-- Featured Event 1: Maternal and Child Health Event -->
+                    <div class="col-lg-6 mb-4 fade-up d1">
+                        <div class="feat-card">
+                            <div class="feat-photo">
+                                <img src="img/event-1.jpg" alt="Maternal and Child Health Event">
+                                <span class="feat-category">Health Workshop</span>
+                                <div class="feat-date-badge">
+                                    <span class="day">01</span>
+                                    <span class="month">Apr 2026</span>
+                                </div>
+                            </div>
+                            <div class="feat-body">
+                                <h3>Maternal and Child Health Event</h3>
+                                <div class="feat-meta">
+                                    <span><i class="far fa-clock"></i> 8:00 AM – 4:00 PM</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> Mvita, Mombasa</span>
+                                    <span><i class="fas fa-users"></i> Open to all</span>
+                                </div>
+                                <p>Join us for an interactive workshop on pregnancy, nutrition, postnatal care, and child development. Learn practical tips and connect with health experts to support healthier families.</p>
+                                <a href="single.html" class="btn-feat-join">Join Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Event 2: Child Immunization Campaign -->
+                    <div class="col-lg-6 mb-4 fade-up d2">
+                        <div class="feat-card">
+                            <div class="feat-photo">
+                                <img src="img/event-2.jpg" alt="Child Immunization Campaign">
+                                <span class="feat-category">Immunization</span>
+                                <div class="feat-date-badge">
+                                    <span class="day">10</span>
+                                    <span class="month">May 2026</span>
+                                </div>
+                            </div>
+                            <div class="feat-body">
+                                <h3>Child Immunization Campaign</h3>
+                                <div class="feat-meta">
+                                    <span><i class="far fa-clock"></i> 8:00 AM – 4:00 PM</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> Mombasa</span>
+                                    <span><i class="fas fa-users"></i> Children welcome</span>
+                                </div>
+                                <p>Bring your children for life-saving vaccines! Our campaign ensures children get essential immunizations and guidance on preventive care for a healthier start in life.</p>
+                                <a href="single.html" class="btn-feat-join">Join Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             COMMUNITY EVENTS (from homepage community hub)
+        ══════════════════════════════════════ -->
+        <section class="community-events">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">Community Hub Events</span>
+                    <h2 class="section-ttl">Join our parent community sessions</h2>
+                    <span class="title-bar center"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:500px;margin:14px auto 0;">Smaller, focused sessions run by our community hub — for parents, by experts.</p>
+                </div>
+
+                <div class="row">
+
+                    <!-- Community Event 1: Prenatal Yoga Workshop -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d1">
+                        <div class="comm-card">
+                            <div class="comm-photo">
+                                <img src="img/pregnancyphysio.jpg" alt="Prenatal Yoga Workshop">
+                                <span class="comm-type-badge virtual">Virtual</span>
+                            </div>
+                            <div class="comm-body">
+                                <h3>Prenatal Yoga Workshop</h3>
+                                <div class="comm-meta">
+                                    <span><i class="fa fa-calendar-alt"></i> Mar 20, 2026</span>
+                                    <span><i class="far fa-clock"></i> 10:00 AM</span>
+                                    <span><i class="fas fa-video"></i> Online — Zoom</span>
+                                </div>
+                                <span class="comm-attending">45 attending</span>
+                                <p style="font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:16px;">A guided prenatal yoga session for expectant mothers to reduce stress, improve flexibility, and connect with other mums-to-be.</p>
+                                <a href="single.html" class="btn-comm-join">Join Session</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Event 2: Newborn Care Basics -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d2">
+                        <div class="comm-card">
+                            <div class="comm-photo">
+                                <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80" alt="Newborn Care Basics">
+                                <span class="comm-type-badge in-person">In-Person</span>
+                            </div>
+                            <div class="comm-body">
+                                <h3>Newborn Care Basics</h3>
+                                <div class="comm-meta">
+                                    <span><i class="fa fa-calendar-alt"></i> Mar 22, 2026</span>
+                                    <span><i class="far fa-clock"></i> 2:00 PM</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> TotoAfya Community Centre</span>
+                                </div>
+                                <span class="comm-attending">28 attending</span>
+                                <p style="font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:16px;">Hands-on guidance for new parents on bathing, feeding, sleep routines, and recognising early signs of illness in newborns.</p>
+                                <a href="single.html" class="btn-comm-join">Join Session</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Event 3: Nutrition for Nursing Moms -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d3">
+                        <div class="comm-card">
+                            <div class="comm-photo">
+                                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80" alt="Nutrition for Nursing Moms">
+                                <span class="comm-type-badge virtual">Virtual</span>
+                            </div>
+                            <div class="comm-body">
+                                <h3>Nutrition for Nursing Moms</h3>
+                                <div class="comm-meta">
+                                    <span><i class="fa fa-calendar-alt"></i> Mar 25, 2026</span>
+                                    <span><i class="far fa-clock"></i> 11:00 AM</span>
+                                    <span><i class="fas fa-video"></i> Online — Zoom</span>
+                                </div>
+                                <span class="comm-attending">62 attending</span>
+                                <p style="font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:16px;">A nutrition expert walks breastfeeding mothers through meal planning, supplements, hydration, and foods that support milk production.</p>
+                                <a href="single.html" class="btn-comm-join">Join Session</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             VACCINATION DRIVES (from homepage #vaccination)
+        ══════════════════════════════════════ -->
+        <section class="vacc-drives">
+            <div class="container">
+                <div class="text-center mb-5 fade-up">
+                    <span class="eyebrow">Vaccination Drives</span>
+                    <h2 class="section-ttl">Upcoming immunization campaigns</h2>
+                    <span class="title-bar center"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:500px;margin:14px auto 0;">Register your child for one of our upcoming vaccination drives and never miss a vital immunization.</p>
+                </div>
+
+                <div class="row">
+
+                    <!-- Drive 1 -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d1">
+                        <div class="drive-card">
+                            <div class="drive-photo">
+                                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600&q=80" alt="Community Polio Vaccination Drive">
+                                <span class="drive-badge">45 spots left</span>
+                            </div>
+                            <div class="drive-body">
+                                <h5>Community Polio Vaccination Drive</h5>
+                                <div class="drive-meta">
+                                    <span><i class="fa fa-calendar"></i> Mar 25–27, 2026</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> Multiple locations citywide</span>
+                                    <span><i class="fas fa-syringe"></i> Free, no registration required</span>
+                                </div>
+                                <button class="btn btn-drive">Register Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drive 2 -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d2">
+                        <div class="drive-card">
+                            <div class="drive-photo">
+                                <img src="img\immunization week.jpg" alt="Infant Immunization Week">
+                                <span class="drive-badge">120 spots left</span>
+                            </div>
+                            <div class="drive-body">
+                                <h5>Infant Immunization Week</h5>
+                                <div class="drive-meta">
+                                    <span><i class="fa fa-calendar"></i> Apr 5–12, 2026</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> Central Health Center</span>
+                                    <span><i class="fas fa-baby"></i> Children under 12 months</span>
+                                </div>
+                                <button class="btn btn-drive">Register Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drive 3 -->
+                    <div class="col-lg-4 col-md-6 mb-4 fade-up d3">
+                        <div class="drive-card">
+                            <div class="drive-photo">
+                                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600&q=80" alt="Back-to-School Vaccination Camp">
+                                <span class="drive-badge">80 spots left</span>
+                            </div>
+                            <div class="drive-body">
+                                <h5>Back-to-School Vaccination Camp</h5>
+                                <div class="drive-meta">
+                                    <span><i class="fa fa-calendar"></i> Apr 20, 2026</span>
+                                    <span><i class="fa fa-map-marker-alt"></i> Community School Auditorium</span>
+                                    <span><i class="fas fa-child"></i> School-age children</span>
+                                </div>
+                                <button class="btn btn-drive">Register Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             HOST AN EVENT CTA
+        ══════════════════════════════════════ -->
+        <section class="events-cta">
+            <div class="container fade-up">
+                <span class="eyebrow">Partner With Us</span>
+                <h2>Want to host a community event?</h2>
+                <p>Partner with TotoAfya to organise a health camp, awareness campaign, or fundraiser in your community. Together we can improve maternal and child health everywhere.</p>
+                <div class="cta-btns">
+                    <a href="contact.html" class="btn-cta-gold">Contact Us</a>
+                    <a href="volunteer.html" class="btn-cta-outline">Become a Volunteer</a>
+                </div>
+            </div>
+        </section>
+
+        </div><!-- end events-page -->
+
+
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>456 Nyali Road, Mombasa, Kenya</p>
+                            <p><i class="fa fa-phone-alt"></i>+254 702 456 789</p>
+                            <p><i class="fa fa-envelope"></i>info@totoafya.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="">About Us</a>
+                            <a href="">Contact Us</a>
+                            <a href="">Popular Causes</a>
+                            <a href="">Upcoming Events</a>
+                            <a href="">Latest Blog</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="">Terms of use</a>
+                            <a href="">Privacy policy</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form>
+                                <input class="form-control" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">TotoAfya</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to top button -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+        <!-- Pre Loader -->
+        <div id="loader" class="show">
+            <div class="loader"></div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/parallax/parallax.min.js"></script>
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

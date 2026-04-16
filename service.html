@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TOTOAFYA — What We Do</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <link href="img/favicon.ico" rel="icon">
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="css/style.css" rel="stylesheet">
+        <link href="css/totoafya-sections.css" rel="stylesheet">
+        <style>
+        :root{--navy:#222831;--navy-mid:#393E46;--gold:#FDBE33;--gold-dark:#D99E1A;--gold-soft:#FEF5D9;--white:#FFFFFF;--off-white:#F9F8F5;--muted:#6B7280;--border:rgba(34,40,49,0.10);--r-sm:8px;--r-md:16px;--r-lg:24px;--sh-sm:0 2px 12px rgba(34,40,49,0.07);--sh-md:0 8px 32px rgba(34,40,49,0.12);--font-d:'Playfair Display',Georgia,serif;--font-b:'DM Sans',sans-serif}
+        .sp{font-family:var(--font-b)}
+        .eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);display:block;margin-bottom:8px}
+        .sttl{font-family:var(--font-d);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:0}
+        .sttl-light{font-family:var(--font-d);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:var(--white);line-height:1.25;margin-bottom:0}
+        .tbar{display:block;width:44px;height:3px;background:var(--gold);border-radius:2px;margin-top:10px}
+        .tbar.c{margin-left:auto;margin-right:auto}
+        /* INTRO */
+        .sv-intro{padding:88px 0;background:var(--off-white);position:relative;overflow:hidden}
+        .sv-intro::before{content:'';position:absolute;top:-80px;right:-80px;width:340px;height:340px;background:radial-gradient(circle,rgba(253,190,51,0.13) 0%,transparent 70%);pointer-events:none}
+        .intro-fw{position:relative;border-radius:var(--r-lg);overflow:hidden;height:460px;box-shadow:var(--sh-md)}
+        .intro-fw img{width:100%;height:100%;object-fit:cover;display:block}
+        .intro-fw::after{content:'';position:absolute;bottom:-12px;right:-12px;width:110px;height:110px;border:4px solid var(--gold);border-radius:var(--r-md);pointer-events:none}
+        .intro-bdg{position:absolute;bottom:24px;left:24px;z-index:2;background:var(--gold);color:var(--navy);border-radius:var(--r-md);padding:14px 20px;box-shadow:0 6px 24px rgba(253,190,51,0.40);text-align:center}
+        .intro-bdg .big{font-family:var(--font-d);font-size:2rem;font-weight:700;line-height:1;display:block}
+        .intro-bdg .sm{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+        .intro-cnt{padding-left:40px}
+        .intro-cnt .lt{font-size:16px;font-weight:400;color:var(--navy);line-height:1.85;margin:20px 0 18px}
+        .intro-cnt .bt{font-size:14px;color:var(--muted);font-weight:300;line-height:1.85;margin-bottom:0}
+        .ichk{list-style:none;padding:0;margin:22px 0 32px}
+        .ichk li{font-size:14px;color:var(--navy);font-weight:400;padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--border)}
+        .ichk li:last-child{border-bottom:none}
+        .ichk li::before{content:'✓';position:absolute;left:0;top:6px;font-size:12px;font-weight:700;color:var(--gold-dark)}
+        .btn-iv{display:inline-block;background:var(--navy);color:var(--white)!important;border:none;border-radius:28px;padding:12px 30px;font-size:13px;font-weight:600;text-decoration:none;transition:background .22s,transform .18s}
+        .btn-iv:hover{background:var(--gold);color:var(--navy)!important;transform:translateY(-2px);text-decoration:none}
+        .btn-io{display:inline-block;border:1.5px solid var(--navy);color:var(--navy)!important;border-radius:28px;padding:12px 30px;font-size:13px;font-weight:600;text-decoration:none;transition:all .22s;margin-left:12px}
+        .btn-io:hover{background:var(--navy);color:var(--white)!important;text-decoration:none}
+        /* SERVICES GRID */
+        .svgrid{padding:88px 0;background:var(--white)}
+        .svc-c{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;height:100%;transition:transform .3s,box-shadow .3s,border-color .3s}
+        .svc-c:hover{transform:translateY(-8px);box-shadow:var(--sh-md);border-color:var(--gold)}
+        .svc-ph{position:relative;height:200px;overflow:hidden}
+        .svc-ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s;display:block}
+        .svc-c:hover .svc-ph img{transform:scale(1.07)}
+        .svc-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(34,40,49,0.52) 100%);pointer-events:none}
+        .svc-bdg{position:absolute;top:12px;left:12px;z-index:2;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+        .svc-bdy{padding:24px 22px 28px;flex:1;display:flex;flex-direction:column}
+        .svc-bdy h3{font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+        .svc-bdy p{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;flex:1;margin-bottom:16px}
+        .svc-fl{list-style:none;padding:0;margin:0 0 16px}
+        .svc-fl li{font-size:12.5px;color:var(--navy);font-weight:400;padding:4px 0 4px 20px;position:relative}
+        .svc-fl li::before{content:'→';position:absolute;left:0;color:var(--gold-dark);font-size:11px}
+        .btn-sv{display:inline-block;font-size:12px;font-weight:600;color:var(--navy)!important;border:1.5px solid var(--gold)!important;border-radius:20px!important;padding:7px 20px;background:transparent!important;align-self:flex-start;transition:background .22s;text-decoration:none}
+        .btn-sv:hover{background:var(--gold)!important;text-decoration:none}
+        /* HOW IT WORKS */
+        .hiw{padding:88px 0;background:var(--navy);position:relative;overflow:hidden}
+        .hiw::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;border:60px solid var(--gold);opacity:.05;pointer-events:none}
+        .hiw::after{content:'';position:absolute;bottom:-80px;left:-80px;width:280px;height:280px;border-radius:50%;border:40px solid var(--gold);opacity:.06;pointer-events:none}
+        .hiw .eyebrow{color:var(--gold)}
+        .step-c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:var(--r-md);padding:36px 28px;text-align:center;height:100%;transition:background .28s,border-color .28s,transform .28s}
+        .step-c:hover{background:rgba(255,255,255,.12);border-color:var(--gold);transform:translateY(-6px)}
+        .step-n{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:var(--font-d);font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+        .step-c h4{font-family:var(--font-d);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:12px}
+        .step-c p{font-size:13.5px;color:rgba(255,255,255,.70);font-weight:300;line-height:1.8;margin:0}
+        .step-arr{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;opacity:.5;padding-top:52px}
+        /* CAUSES */
+        .cw{padding:88px 0;background:var(--off-white)}
+        .cw .eyebrow{color:var(--gold-dark)}
+        .csc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+        .csc:hover{transform:translateY(-6px);box-shadow:var(--sh-md);border-color:var(--gold)}
+        .csp{position:relative;height:200px;overflow:hidden}
+        .csp img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+        .csc:hover .csp img{transform:scale(1.06)}
+        .csp::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(34,40,49,0.50) 100%);pointer-events:none}
+        .csb{padding:20px 20px 24px}
+        .cpb{width:100%;height:7px;background:var(--gold-soft);border-radius:4px;overflow:hidden;margin-bottom:8px}
+        .cpf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--navy),var(--gold))}
+        .cpm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:14px}
+        .cpm strong{color:var(--navy);font-weight:600}
+        .csb h3{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+        .csb p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.7;margin-bottom:16px}
+        .csbtns{display:flex;gap:8px}
+        .bcl{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--navy)!important;border:1.5px solid var(--gold)!important;border-radius:20px!important;padding:7px 10px;background:transparent!important;text-decoration:none;transition:background .2s;display:inline-block}
+        .bcl:hover{background:var(--gold)!important;text-decoration:none}
+        .bcd{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--navy)!important;border:none!important;border-radius:20px!important;padding:7px 10px;background:var(--gold)!important;text-decoration:none;transition:background .2s;display:inline-block}
+        .bcd:hover{background:var(--gold-dark)!important;text-decoration:none}
+        /* CTA */
+        .svcta{padding:88px 0;background:var(--navy);position:relative;overflow:hidden;text-align:center}
+        .svcta::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=1400&q=40') center/cover no-repeat;opacity:.08}
+        .svcta .container{position:relative;z-index:2}
+        .svcta .eyebrow{color:var(--gold)}
+        .svcta h2{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--white);margin:12px 0 16px}
+        .svcta p{font-size:15px;color:rgba(255,255,255,.75);font-weight:300;max-width:500px;margin:0 auto 36px;line-height:1.8}
+        .ctabtns{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+        .bcg{display:inline-block;background:var(--gold);color:var(--navy)!important;border:none;border-radius:28px;padding:12px 30px;font-size:13.5px;font-weight:700;text-decoration:none;transition:background .22s,transform .18s}
+        .bcg:hover{background:var(--gold-dark);transform:translateY(-2px);text-decoration:none}
+        .bco{display:inline-block;background:rgba(255,255,255,.10);color:#fff!important;border:1.5px solid rgba(255,255,255,.30);border-radius:28px;padding:12px 30px;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .22s,transform .18s}
+        .bco:hover{background:rgba(255,255,255,.20);transform:translateY(-2px);text-decoration:none}
+        /* anim */
+        @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+        .fu{animation:fadeUp .65s ease both}
+        .d1{animation-delay:.10s}.d2{animation-delay:.20s}.d3{animation-delay:.30s}.d4{animation-delay:.40s}
+        @media(max-width:991px){.intro-cnt{padding-left:0;margin-top:40px}.intro-fw{height:300px}.step-arr{display:none}}
+        @media(max-width:767px){.sv-intro,.svgrid,.hiw,.cw,.svcta{padding:56px 0}}
+        </style>
+    </head>
+    <body>
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text"><i class="fa fa-phone-alt"></i><p style="color:#4a4c70">+123 456 7890</p></div>
+                            <div class="text"><i class="fa fa-envelope"></i><p>info@example.com</p></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href=""><i class="fab fa-twitter"></i></a>
+                                <a href=""><i class="fab fa-facebook-f"></i></a>
+                                <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                <a href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">TOTOAFYA</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="causes.html" class="nav-item nav-link">Causes</a>
+                        <a href="event.html" class="nav-item nav-link">Events</a>
+                        <a href="blog.html" class="nav-item nav-link">Blog</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="single.html" class="dropdown-item">Detail Page</a>
+                                <a href="service.html" class="dropdown-item">What We Do</a>
+                                <a href="team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+        <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12"><h2>What We Do</h2></div>
+                    <div class="col-12"><a href="">Home</a><a href="">What We Do</a></div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+        <div class="sp">
+
+        <!-- INTRO -->
+        <section class="sv-intro">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 col-md-12 mb-5 mb-lg-0 fu">
+                        <div class="intro-fw">
+                            <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=800&q=80" alt="TotoAfya Care">
+                            <div class="intro-bdg"><span class="big">6</span><span class="sm">Core Services</span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 col-md-12 fu d1">
+                        <div class="intro-cnt">
+                            <span class="eyebrow">Our Services</span>
+                            <h2 class="sttl">Comprehensive care for every stage of motherhood and early childhood</h2>
+                            <span class="tbar"></span>
+                            <p class="lt">From pregnancy to early childhood, TotoAfya provides trusted support, guidance, and digital tools to help mothers and families care for their health and their children.</p>
+                            <ul class="ichk">
+                                <li>Prenatal and postnatal care guidance</li>
+                                <li>Smart vaccination scheduling and tracking</li>
+                                <li>Child development milestone monitoring</li>
+                                <li>24/7 telehealth access to certified professionals</li>
+                                <li>Community support networks for parents</li>
+                                <li>Evidence-based nutrition and wellness advice</li>
+                            </ul>
+                            <a href="donate.html" class="btn-iv">Donate Now</a>
+                            <a href="contact.html" class="btn-io">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES GRID -->
+        <section class="svgrid">
+            <div class="container">
+                <div class="text-center mb-5 fu">
+                    <span class="eyebrow">What We Offer</span>
+                    <h2 class="sttl">Our six core programmes</h2>
+                    <span class="tbar c"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:500px;margin:14px auto 0;">Each programme is designed around the real needs of mothers, caregivers, and children at every stage of life.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4 fu d1">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=600&q=80" alt="Prenatal"><span class="svc-bdg">Prenatal</span></div>
+                            <div class="svc-bdy">
+                                <h3>Prenatal Care</h3>
+                                <p>Comprehensive guidance for a healthy pregnancy journey, from first trimester through to delivery.</p>
+                                <ul class="svc-fl"><li>Week-by-week pregnancy guides</li><li>Nutrition and supplement advice</li><li>Appointment reminders and tracking</li><li>Safe exercise and yoga routines</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fu d2">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80" alt="Postnatal"><span class="svc-bdg">Postnatal</span></div>
+                            <div class="svc-bdy">
+                                <h3>Postnatal Support</h3>
+                                <p>Expert care for new mothers and newborns, including breastfeeding support and recovery guidance.</p>
+                                <ul class="svc-fl"><li>Breastfeeding and latching guidance</li><li>Newborn sleep and feeding routines</li><li>Postpartum mental health resources</li><li>Physical recovery milestones</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fu d3">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600&q=80" alt="Vaccination"><span class="svc-bdg">Vaccines</span></div>
+                            <div class="svc-bdy">
+                                <h3>Vaccination Tracking</h3>
+                                <p>Never miss an immunization with smart scheduling and reminders to keep your child's vaccines up to date.</p>
+                                <ul class="svc-fl"><li>WHO-aligned vaccine schedule</li><li>Automated SMS and email reminders</li><li>Digital immunization record</li><li>Drive registration and alerts</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fu d1">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&q=80" alt="Development"><span class="svc-bdg">Development</span></div>
+                            <div class="svc-bdy">
+                                <h3>Child Development</h3>
+                                <p>Track milestones and receive personalized insights about your child's physical, emotional, and developmental growth.</p>
+                                <ul class="svc-fl"><li>WHO-based milestone tracker</li><li>Personalized activity suggestions</li><li>Early intervention recommendations</li><li>Paediatric specialist consultations</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fu d2">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80" alt="Telehealth"><span class="svc-bdg">Telehealth</span></div>
+                            <div class="svc-bdy">
+                                <h3>Telehealth Services</h3>
+                                <p>Connect with certified healthcare professionals remotely through secure virtual consultations, 24/7.</p>
+                                <ul class="svc-fl"><li>HD video and voice consultations</li><li>Secure messaging with your care team</li><li>OB-GYNs, paediatricians and midwives</li><li>Available day and night</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 fu d3">
+                        <div class="svc-c">
+                            <div class="svc-ph"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Community"><span class="svc-bdg">Community</span></div>
+                            <div class="svc-bdy">
+                                <h3>Community Support</h3>
+                                <p>Join a network of mothers, parents, and healthcare experts sharing experiences, advice, and encouragement.</p>
+                                <ul class="svc-fl"><li>Topic-based parent groups</li><li>Live webinars and workshops</li><li>Expert Q&amp;A sessions</li><li>150+ learning resources</li></ul>
+                                <a href="#" class="btn-sv">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="hiw">
+            <div class="container">
+                <div class="text-center mb-5 fu">
+                    <span class="eyebrow">How It Works</span>
+                    <h2 class="sttl-light">Getting started is simple</h2>
+                    <span class="tbar c"></span>
+                    <p style="color:rgba(255,255,255,.68);font-size:15px;font-weight:300;max-width:480px;margin:14px auto 0;">Four easy steps to access TotoAfya's full suite of maternal and child health services.</p>
+                </div>
+                <div class="row align-items-start">
+                    <div class="col-lg-3 col-md-6 mb-4 fu d1">
+                        <div class="step-c"><div class="step-n">1</div><h4>Create Your Profile</h4><p>Sign up and tell us about your pregnancy stage or your child's age so we can personalise your experience.</p></div>
+                    </div>
+                    <div class="col-lg-1 d-none d-lg-flex"><div class="step-arr"><i class="fas fa-chevron-right"></i></div></div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d2">
+                        <div class="step-c"><div class="step-n">2</div><h4>Explore Your Resources</h4><p>Access guides, trackers, vaccination schedules, and community groups tailored to your family's needs.</p></div>
+                    </div>
+                    <div class="col-lg-1 d-none d-lg-flex"><div class="step-arr"><i class="fas fa-chevron-right"></i></div></div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d3">
+                        <div class="step-c"><div class="step-n">3</div><h4>Connect With Experts</h4><p>Book a telehealth consultation with certified doctors, midwives, or lactation consultants any time you need.</p></div>
+                    </div>
+                    <div class="col-lg-1 d-none d-lg-flex"></div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d4">
+                        <div class="step-c"><div class="step-n">4</div><h4>Track &amp; Thrive</h4><p>Monitor milestones, vaccination progress, and health records — all in one place, always up to date.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAUSES -->
+        <section class="cw">
+            <div class="container">
+                <div class="text-center mb-5 fu">
+                    <span class="eyebrow">Popular Causes</span>
+                    <h2 class="sttl">Support a cause that matters</h2>
+                    <span class="tbar c"></span>
+                    <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:500px;margin:14px auto 0;">Every cause directly improves the health and wellbeing of mothers and children across the world.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4 fu d1">
+                        <div class="csc">
+                            <div class="csp"><img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=500&q=80" alt="Safe Motherhood"></div>
+                            <div class="csb">
+                                <div class="cpb"><div class="cpf" style="width:78%"></div></div>
+                                <div class="cpm"><span><strong>Raised:</strong> $7,800</span><span><strong>Goal:</strong> $10,000</span></div>
+                                <h3>Safe Motherhood Initiative</h3>
+                                <p>Funding skilled birth attendants and emergency obstetric care for underserved communities.</p>
+                                <div class="csbtns"><a href="#" class="bcl">Learn More</a><a href="donate.html" class="bcd">Donate Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d2">
+                        <div class="csc">
+                            <div class="csp"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="Immunization"></div>
+                            <div class="csb">
+                                <div class="cpb"><div class="cpf" style="width:62%"></div></div>
+                                <div class="cpm"><span><strong>Raised:</strong> $4,650</span><span><strong>Goal:</strong> $7,500</span></div>
+                                <h3>Child Immunization Drive</h3>
+                                <p>Delivering life-saving vaccines to children in rural and hard-to-reach areas.</p>
+                                <div class="csbtns"><a href="#" class="bcl">Learn More</a><a href="donate.html" class="bcd">Donate Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d3">
+                        <div class="csc">
+                            <div class="csp"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&q=80" alt="Development"></div>
+                            <div class="csb">
+                                <div class="cpb"><div class="cpf" style="width:45%"></div></div>
+                                <div class="cpm"><span><strong>Raised:</strong> $2,700</span><span><strong>Goal:</strong> $6,000</span></div>
+                                <h3>Early Childhood Development</h3>
+                                <p>Funding community playgroups and developmental screening clinics.</p>
+                                <div class="csbtns"><a href="#" class="bcl">Learn More</a><a href="donate.html" class="bcd">Donate Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 fu d4">
+                        <div class="csc">
+                            <div class="csp"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Mental Health"></div>
+                            <div class="csb">
+                                <div class="cpb"><div class="cpf" style="width:38%"></div></div>
+                                <div class="cpm"><span><strong>Raised:</strong> $1,900</span><span><strong>Goal:</strong> $5,000</span></div>
+                                <h3>Postpartum Mental Health</h3>
+                                <p>Offering counselling and peer support groups to mothers experiencing postpartum depression.</p>
+                                <div class="csbtns"><a href="#" class="bcl">Learn More</a><a href="donate.html" class="bcd">Donate Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="svcta">
+            <div class="container fu">
+                <span class="eyebrow">Get Started</span>
+                <h2>Ready to support healthier families?</h2>
+                <p>Whether you donate, volunteer, or simply share our work — every action moves us closer to a world where every mother and child thrives.</p>
+                <div class="ctabtns">
+                    <a href="donate.html" class="bcg">Donate Now</a>
+                    <a href="volunteer.html" class="bco">Become a Volunteer</a>
+                </div>
+            </div>
+        </section>
+
+        </div>
+
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>456 Nyali Road, Mombasa, Kenya</p>
+                            <p><i class="fa fa-phone-alt"></i>+254 702 456 789</p>
+                            <p><i class="fa fa-envelope"></i>info@totoafya.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6"><div class="footer-link"><h2>Popular Links</h2><a href="">About Us</a><a href="">Contact Us</a><a href="">Popular Causes</a><a href="">Upcoming Events</a><a href="">Latest Blog</a></div></div>
+                    <div class="col-lg-3 col-md-6"><div class="footer-link"><h2>Useful Links</h2><a href="">Terms of use</a><a href="">Privacy policy</a><a href="">Cookies</a><a href="">Help</a><a href="">FQAs</a></div></div>
+                    <div class="col-lg-3 col-md-6"><div class="footer-newsletter"><h2>Newsletter</h2><form><input class="form-control" placeholder="Email goes here"><button class="btn btn-custom">Submit</button><label>Don't worry, we don't spam!</label></form></div></div>
+                </div>
+            </div>
+            <div class="container copyright"><div class="row"><div class="col-md-6"><p>&copy; <a href="#">TotoAfya</a>, All Right Reserved.</p></div></div></div>
+        </div>
+        <!-- Footer End -->
+
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        <div id="loader" class="show"><div class="loader"></div></div>
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/parallax/parallax.min.js"></script>
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

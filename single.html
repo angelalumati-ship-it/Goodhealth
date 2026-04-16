@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TOTOAFYA — Article Detail</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free Website Template" name="keywords">
+        <meta content="Free Website Template" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+        <link href="css/totoafya-sections.css" rel="stylesheet">
+
+        <style>
+        :root {
+            --navy:      #222831;
+            --navy-mid:  #393E46;
+            --gold:      #FDBE33;
+            --gold-dark: #D99E1A;
+            --gold-soft: #FEF5D9;
+            --white:     #FFFFFF;
+            --off-white: #F9F8F5;
+            --muted:     #6B7280;
+            --border:    rgba(34,40,49,0.10);
+            --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+            --sh-sm: 0 2px 12px rgba(34,40,49,0.07);
+            --sh-md: 0 8px 32px rgba(34,40,49,0.12);
+            --font-d: 'Playfair Display', Georgia, serif;
+            --font-b: 'DM Sans', sans-serif;
+        }
+
+        .single-page { font-family: var(--font-b); background: var(--off-white); padding: 72px 0 88px; }
+
+        /* ── Article hero image ── */
+        .article-hero {
+            width: 100%; height: 420px; border-radius: var(--r-lg);
+            object-fit: cover; display: block;
+            box-shadow: var(--sh-md); margin-bottom: 36px;
+        }
+
+        /* ── Article meta bar ── */
+        .article-meta-bar {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 18px; margin-bottom: 20px;
+        }
+        .article-cat-badge {
+            background: var(--gold); color: var(--navy);
+            font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+        }
+        .article-meta-bar .meta-item {
+            font-size: 12.5px; color: var(--muted); font-weight: 400;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .article-meta-bar .meta-item i { color: var(--gold-dark); font-size: 11px; }
+        .article-meta-bar .meta-item a { color: var(--navy); font-weight: 600; text-decoration: none; }
+        .article-meta-bar .meta-item a:hover { color: var(--gold-dark); }
+
+        /* ── Article content ── */
+        .article-content h2 {
+            font-family: var(--font-d);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700; color: var(--navy); line-height: 1.3;
+            margin-bottom: 22px;
+        }
+        .article-content h3 {
+            font-family: var(--font-d);
+            font-size: 1.3rem; font-weight: 700;
+            color: var(--navy); margin: 36px 0 14px;
+            padding-left: 16px;
+            border-left: 3px solid var(--gold);
+        }
+        .article-content h4 {
+            font-family: var(--font-d);
+            font-size: 1.1rem; font-weight: 700;
+            color: var(--navy); margin: 28px 0 12px;
+        }
+        .article-content p {
+            font-size: 15px; color: var(--navy); font-weight: 300;
+            line-height: 1.9; margin-bottom: 20px;
+        }
+        .article-content ul, .article-content ol {
+            padding-left: 0; list-style: none; margin-bottom: 20px;
+        }
+        .article-content ul li, .article-content ol li {
+            font-size: 15px; color: var(--navy); font-weight: 300;
+            line-height: 1.8; padding: 5px 0 5px 24px; position: relative;
+        }
+        .article-content ul li::before {
+            content: ''; position: absolute; left: 0; top: 14px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--gold);
+        }
+        .article-content ol { counter-reset: list; }
+        .article-content ol li::before {
+            content: counter(list);
+            counter-increment: list;
+            position: absolute; left: 0; top: 5px;
+            font-size: 11px; font-weight: 700; color: var(--gold-dark);
+        }
+
+        /* Pull quote */
+        .pull-quote {
+            border-left: 4px solid var(--gold);
+            background: var(--gold-soft);
+            border-radius: 0 var(--r-sm) var(--r-sm) 0;
+            padding: 20px 24px; margin: 32px 0;
+        }
+        .pull-quote p {
+            font-family: var(--font-d); font-size: 1.1rem !important;
+            font-style: italic; color: var(--navy) !important;
+            font-weight: 400 !important; margin: 0 !important;
+            line-height: 1.65 !important;
+        }
+
+        /* Share bar */
+        .share-bar {
+            display: flex; align-items: center; gap: 12px;
+            padding: 20px 0; border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border); margin: 36px 0;
+            flex-wrap: wrap;
+        }
+        .share-bar span {
+            font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--muted);
+        }
+        .share-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 600; padding: 7px 16px;
+            border-radius: 20px; text-decoration: none; transition: all 0.2s;
+            border: 1.5px solid var(--border); color: var(--navy);
+            background: var(--white);
+        }
+        .share-btn:hover { background: var(--navy); color: var(--white) !important; border-color: var(--navy); text-decoration: none; }
+        .share-btn i { font-size: 12px; }
+
+        /* ── Tags ── */
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; align-items: center; }
+        .article-tags .tags-label {
+            font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--muted); margin-right: 4px;
+        }
+        .article-tags a {
+            font-size: 12px; font-weight: 500; padding: 5px 14px;
+            border-radius: 20px; border: 1.5px solid var(--border);
+            color: var(--navy); text-decoration: none; transition: all 0.2s;
+        }
+        .article-tags a:hover { background: var(--navy); color: var(--gold) !important; border-color: var(--navy); }
+
+        /* ── Author bio ── */
+        .author-bio {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--r-md); padding: 28px 28px;
+            display: flex; gap: 20px; align-items: flex-start;
+            margin-bottom: 48px;
+        }
+        .author-bio img {
+            width: 72px; height: 72px; border-radius: 50%;
+            object-fit: cover; flex-shrink: 0;
+            border: 3px solid var(--gold-soft);
+        }
+        .author-bio-text h3 {
+            font-family: var(--font-d); font-size: 1.05rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 4px;
+        }
+        .author-bio-text .author-role {
+            font-size: 11.5px; color: var(--gold-dark); font-weight: 600;
+            letter-spacing: 0.5px; margin-bottom: 10px; display: block;
+        }
+        .author-bio-text p {
+            font-size: 13.5px; color: var(--muted); font-weight: 300;
+            line-height: 1.75; margin: 0;
+        }
+
+        /* ── Related posts ── */
+        .related-section { margin-bottom: 56px; }
+        .related-section h2 {
+            font-family: var(--font-d); font-size: 1.4rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 24px;
+            padding-bottom: 12px; border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+        .related-card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--r-md); overflow: hidden;
+            transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+        }
+        .related-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); border-color: var(--gold); }
+        .related-card img {
+            width: 100%; height: 150px; object-fit: cover;
+            display: block; transition: transform 0.4s;
+        }
+        .related-card:hover img { transform: scale(1.06); }
+        .related-card-body { padding: 16px 16px 18px; }
+        .related-card-body a {
+            font-family: var(--font-d); font-size: 0.92rem; font-weight: 700;
+            color: var(--navy); text-decoration: none; line-height: 1.4; display: block;
+        }
+        .related-card-body a:hover { color: var(--gold-dark); }
+
+        /* ── Comments ── */
+        .comments-section h2 {
+            font-family: var(--font-d); font-size: 1.4rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 24px;
+            padding-bottom: 12px; border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+        .comment-list { list-style: none; padding: 0; margin: 0 0 40px; }
+        .comment-item { margin-bottom: 0; }
+        .comment-body {
+            display: flex; gap: 16px;
+            padding: 20px 0; border-bottom: 1px solid var(--border);
+        }
+        .comment-item:last-child .comment-body { border-bottom: none; }
+        .comment-body .comment-img img {
+            width: 48px; height: 48px; border-radius: 50%;
+            object-fit: cover; border: 2px solid var(--gold-soft);
+        }
+        .comment-text h3 {
+            font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px;
+        }
+        .comment-text h3 a { color: inherit; text-decoration: none; }
+        .comment-text span {
+            font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 8px;
+        }
+        .comment-text p {
+            font-size: 13.5px; color: var(--muted); font-weight: 300;
+            line-height: 1.75; margin: 0;
+        }
+        .comment-reply {
+            display: inline-block; font-size: 11px; font-weight: 600;
+            color: var(--gold-dark); letter-spacing: 0.5px; text-decoration: none;
+            margin-top: 8px; transition: color 0.2s;
+        }
+        .comment-reply:hover { color: var(--navy); }
+
+        /* ── Comment form ── */
+        .comment-form-section h2 {
+            font-family: var(--font-d); font-size: 1.4rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 24px;
+            padding-bottom: 12px; border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+        .comment-form-section .form-group label {
+            font-size: 12.5px; font-weight: 600; color: var(--navy);
+            margin-bottom: 6px; display: block;
+        }
+        .comment-form-section .form-control {
+            border: 1.5px solid var(--border); border-radius: var(--r-sm);
+            padding: 10px 14px; font-size: 14px; font-family: var(--font-b);
+            color: var(--navy); background: var(--white);
+            transition: border-color 0.2s;
+        }
+        .comment-form-section .form-control:focus {
+            border-color: var(--gold); box-shadow: 0 0 0 3px rgba(253,190,51,0.15); outline: none;
+        }
+        .comment-form-section textarea.form-control { resize: vertical; min-height: 120px; }
+        .btn-submit-comment {
+            background: var(--navy); color: var(--white) !important;
+            border: none; border-radius: 24px; padding: 11px 30px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: background 0.22s, transform 0.18s;
+        }
+        .btn-submit-comment:hover { background: var(--gold); color: var(--navy) !important; transform: translateY(-2px); }
+
+        /* ── Sidebar ── */
+        .sidebar-widget {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--r-md); padding: 26px 22px; margin-bottom: 24px;
+        }
+        .sidebar-widget h4 {
+            font-family: var(--font-d); font-size: 1.05rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 18px;
+            padding-bottom: 10px; border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+
+        /* Search */
+        .sidebar-search {
+            display: flex; overflow: hidden;
+            border: 1.5px solid var(--border); border-radius: 24px;
+        }
+        .sidebar-search input {
+            flex: 1; border: none; outline: none;
+            padding: 10px 14px; font-size: 13px;
+            font-family: var(--font-b); color: var(--navy); background: var(--white);
+        }
+        .sidebar-search button {
+            background: var(--gold); border: none; padding: 10px 14px;
+            color: var(--navy); border-radius: 0 24px 24px 0;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .sidebar-search button:hover { background: var(--gold-dark); }
+
+        /* Recent posts */
+        .recent-post {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 10px 0; border-bottom: 1px solid var(--border);
+        }
+        .recent-post:last-child { border-bottom: none; }
+        .recent-post img {
+            width: 60px; height: 60px; border-radius: var(--r-sm);
+            object-fit: cover; flex-shrink: 0;
+        }
+        .recent-post a {
+            font-size: 12.5px; font-weight: 600; color: var(--navy);
+            line-height: 1.4; text-decoration: none; display: block;
+        }
+        .recent-post a:hover { color: var(--gold-dark); }
+        .recent-post span { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+
+        /* Categories */
+        .cat-list { list-style: none; padding: 0; margin: 0; }
+        .cat-list li {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 0; border-bottom: 1px solid var(--border);
+            font-size: 13.5px; transition: padding-left 0.2s;
+        }
+        .cat-list li:last-child { border-bottom: none; }
+        .cat-list li:hover { padding-left: 6px; }
+        .cat-list li a { color: var(--navy); text-decoration: none; transition: color 0.2s; font-weight: 400; }
+        .cat-list li a:hover { color: var(--gold-dark); }
+        .cat-count {
+            background: var(--gold-soft); color: var(--gold-dark);
+            font-size: 10px; font-weight: 700;
+            padding: 2px 8px; border-radius: 12px;
+        }
+
+        /* Tags */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag-cloud a {
+            font-size: 11.5px; font-weight: 500; padding: 5px 13px;
+            border-radius: 20px; border: 1.5px solid var(--border);
+            color: var(--navy); text-decoration: none; transition: all 0.2s;
+        }
+        .tag-cloud a:hover { background: var(--navy); color: var(--gold) !important; border-color: var(--navy); }
+
+        /* About widget */
+        .about-widget p {
+            font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.75; margin: 0;
+        }
+
+        /* Newsletter widget */
+        .newsletter-sidebar {
+            background: var(--navy) !important; border-color: var(--navy) !important;
+        }
+        .newsletter-sidebar h4 { color: var(--gold) !important; border-color: var(--gold-dark) !important; }
+        .newsletter-sidebar p { font-size: 13px; color: rgba(255,255,255,0.72); font-weight: 300; margin-bottom: 14px; }
+        .newsletter-sidebar input {
+            width: 100%; border: 1.5px solid rgba(255,255,255,0.15);
+            border-radius: 24px; padding: 9px 14px;
+            font-size: 13px; color: var(--white); background: rgba(255,255,255,0.10);
+            outline: none; margin-bottom: 10px; font-family: var(--font-b);
+        }
+        .newsletter-sidebar input::placeholder { color: rgba(255,255,255,0.42); }
+        .newsletter-sidebar input:focus { border-color: var(--gold); }
+        .newsletter-sidebar button {
+            width: 100%; background: var(--gold); color: var(--navy);
+            border: none; border-radius: 24px; padding: 9px;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            transition: background 0.22s;
+        }
+        .newsletter-sidebar button:hover { background: var(--gold-dark); }
+
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.65s ease both; }
+        .d1 { animation-delay: 0.10s; }
+        .d2 { animation-delay: 0.20s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 767px) {
+            .single-page { padding: 48px 0 60px; }
+            .article-hero { height: 240px; }
+            .author-bio { flex-direction: column; }
+        }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p style="color: #4a4c70">+123 456 7890</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href=""><i class="fab fa-twitter"></i></a>
+                                <a href=""><i class="fab fa-facebook-f"></i></a>
+                                <a href=""><i class="fab fa-linkedin-in"></i></a>
+                                <a href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">TOTOAFYA</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="causes.html" class="nav-item nav-link">Causes</a>
+                        <a href="event.html" class="nav-item nav-link">Events</a>
+                        <a href="blog.html" class="nav-item nav-link active">Blog</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="single.html" class="dropdown-item">Detail Page</a>
+                                <a href="service.html" class="dropdown-item">What We Do</a>
+                                <a href="team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>Article Detail</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Blog</a>
+                        <a href="">Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+
+        <!-- ══════════════════════════════════
+             SINGLE PAGE CONTENT
+        ══════════════════════════════════ -->
+        <div class="single-page">
+            <div class="container">
+                <div class="row">
+
+                    <!-- ── Main Article (left 8 cols) ── -->
+                    <div class="col-lg-8 fade-up">
+
+                        <!-- Hero image -->
+                        <img class="article-hero"
+                             src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=1200&q=80"
+                             alt="TotoAfya — Supporting Children's Health">
+
+                        <!-- Meta bar -->
+                        <div class="article-meta-bar">
+                            <span class="article-cat-badge">Digital Health</span>
+                            <span class="meta-item"><i class="fa fa-user"></i><a href="#">TotoAfya Health Team</a></span>
+                            <span class="meta-item"><i class="fa fa-calendar"></i> March 10, 2026</span>
+                            <span class="meta-item"><i class="fa fa-clock"></i> 7 min read</span>
+                        </div>
+
+                        <!-- Article body -->
+                        <div class="article-content">
+
+                            <h2>TotoAfya: Supporting Children's Health Through Digital Innovation</h2>
+
+                            <p>TotoAfya is a digital health platform created to support parents, caregivers, and healthcare professionals in improving children's health and wellbeing. The platform provides reliable health information, guidance on childhood development, and access to resources that help families make informed healthcare decisions.</p>
+
+                            <p>In many communities, parents struggle to access reliable medical information when their children are sick or need medical attention. TotoAfya aims to bridge this gap by using technology to connect families with trusted health guidance and tools that promote better child healthcare management.</p>
+
+                            <div class="pull-quote">
+                                <p>"By focusing on prevention, early intervention, and health education, TotoAfya helps caregivers understand common childhood illnesses, vaccination schedules, nutrition needs, and growth milestones."</p>
+                            </div>
+
+                            <p>This knowledge allows parents to respond quickly and appropriately to health concerns — reducing unnecessary emergency visits and helping families feel confident in their caregiving role.</p>
+
+                            <h3>Empowering Parents with Reliable Health Information</h3>
+
+                            <p>TotoAfya empowers parents by providing easy-to-understand information about children's health. From recognizing symptoms of common illnesses to understanding proper nutrition and developmental stages, the platform supports caregivers at every step of their parenting journey.</p>
+
+                            <p>The platform also encourages preventive healthcare practices. Parents can learn about:</p>
+
+                            <ul>
+                                <li>Immunization schedules and vaccine importance</li>
+                                <li>Hygiene practices that protect young children</li>
+                                <li>Healthy lifestyle habits that support strong growth</li>
+                                <li>When to seek professional medical care</li>
+                                <li>Developmental milestones to watch for month by month</li>
+                            </ul>
+
+                            <h4>Improving Access to Child Healthcare</h4>
+
+                            <p>One of TotoAfya's key goals is improving access to healthcare information and support for families who may not always have immediate access to medical facilities. Through digital tools and educational resources, TotoAfya ensures that parents can receive guidance whenever they need it.</p>
+
+                            <p>By combining healthcare knowledge with modern technology, TotoAfya contributes to healthier families and stronger communities. The platform continues to evolve with the goal of supporting every child's right to a healthy start in life.</p>
+
+                            <p>Through collaboration with healthcare professionals and community initiatives, TotoAfya is helping shape a future where parents feel confident, children receive better care, and communities benefit from improved health outcomes.</p>
+
+                        </div>
+
+                        <!-- Share bar -->
+                        <div class="share-bar">
+                            <span>Share</span>
+                            <a href="#" class="share-btn"><i class="fab fa-twitter"></i> Twitter</a>
+                            <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i> Facebook</a>
+                            <a href="#" class="share-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                            <a href="#" class="share-btn"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="article-tags">
+                            <span class="tags-label">Tags:</span>
+                            <a href="#">TotoAfya</a>
+                            <a href="#">Child Health</a>
+                            <a href="#">Digital Health</a>
+                            <a href="#">Pediatrics</a>
+                            <a href="#">Healthcare</a>
+                            <a href="#">Parent Support</a>
+                            <a href="#">Wellness</a>
+                        </div>
+
+                        <!-- Author bio -->
+                        <div class="author-bio">
+                            <img src="img/user.jpg" alt="TotoAfya Health Team">
+                            <div class="author-bio-text">
+                                <h3>TotoAfya Health Team</h3>
+                                <span class="author-role">Healthcare Professionals &amp; Researchers</span>
+                                <p>The TotoAfya team consists of healthcare professionals, developers, and researchers working together to build digital tools that improve access to child healthcare and empower parents with trusted medical information.</p>
+                            </div>
+                        </div>
+
+                        <!-- Related posts -->
+                        <div class="related-section">
+                            <h2>Related Posts</h2>
+                            <div class="row">
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="related-card">
+                                        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=80" alt="Child Nutrition">
+                                        <div class="related-card-body">
+                                            <a href="#">Understanding Child Nutrition and Growth</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="related-card">
+                                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80" alt="Early Healthcare">
+                                        <div class="related-card-body">
+                                            <a href="#">Why Early Healthcare Matters for Children</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="related-card">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&q=80" alt="Digital Pediatric Care">
+                                        <div class="related-card-body">
+                                            <a href="#">Digital Tools Transforming Pediatric Care</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="related-card">
+                                        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=300&q=80" alt="Childhood Illness">
+                                        <div class="related-card-body">
+                                            <a href="#">Helping Parents Recognize Childhood Illnesses</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comments -->
+                        <div class="comments-section">
+                            <h2>3 Comments</h2>
+                            <ul class="comment-list">
+                                <li class="comment-item">
+                                    <div class="comment-body">
+                                        <div class="comment-img">
+                                            <img src="img/user.jpg" alt="Sarah M.">
+                                        </div>
+                                        <div class="comment-text">
+                                            <h3><a href="#">Sarah M.</a></h3>
+                                            <span>10 Mar 2026</span>
+                                            <p>TotoAfya is a great initiative. Access to reliable health information helps parents feel more confident when caring for their children.</p>
+                                            <a href="#" class="comment-reply"><i class="fas fa-reply"></i> Reply</a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="comment-item">
+                                    <div class="comment-body">
+                                        <div class="comment-img">
+                                            <img src="img/user.jpg" alt="David K.">
+                                        </div>
+                                        <div class="comment-text">
+                                            <h3><a href="#">David K.</a></h3>
+                                            <span>06 Mar 2026</span>
+                                            <p>Digital health platforms like TotoAfya can really improve access to healthcare in communities where medical services are limited.</p>
+                                            <a href="#" class="comment-reply"><i class="fas fa-reply"></i> Reply</a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="comment-item">
+                                    <div class="comment-body">
+                                        <div class="comment-img">
+                                            <img src="img/user.jpg" alt="Grace W.">
+                                        </div>
+                                        <div class="comment-text">
+                                            <h3><a href="#">Grace W.</a></h3>
+                                            <span>02 Mar 2026</span>
+                                            <p>I appreciate how TotoAfya focuses on prevention and health education for parents. It's an important step toward healthier children.</p>
+                                            <a href="#" class="comment-reply"><i class="fas fa-reply"></i> Reply</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Comment form -->
+                        <div class="comment-form-section">
+                            <h2>Leave a Comment</h2>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="name">Name *</label>
+                                            <input type="text" class="form-control" id="name" placeholder="Your name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="email">Email *</label>
+                                            <input type="email" class="form-control" id="email" placeholder="Your email">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website</label>
+                                    <input type="url" class="form-control" id="website" placeholder="https://yoursite.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" cols="30" rows="5" class="form-control" placeholder="Share your thoughts..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn-submit-comment">Post Comment</button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div><!-- end col-lg-8 -->
+
+
+                    <!-- ── Sidebar (right 4 cols) ── -->
+                    <div class="col-lg-4 mt-4 mt-lg-0 fade-up d1">
+
+                        <!-- Search -->
+                        <div class="sidebar-widget">
+                            <h4>Search</h4>
+                            <div class="sidebar-search">
+                                <input type="text" placeholder="Search articles...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Recent posts -->
+                        <div class="sidebar-widget">
+                            <h4>Recent Posts</h4>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=120&q=80" alt="Prenatal Vitamins">
+                                <div>
+                                    <a href="#">Recognizing Early Signs of Childhood Illness</a>
+                                    <span>March 8, 2026</span>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=120&q=80" alt="Vaccination">
+                                <div>
+                                    <a href="#">The Importance of Vaccination for Children</a>
+                                    <span>March 5, 2026</span>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&q=80" alt="Telehealth">
+                                <div>
+                                    <a href="#">How Technology Supports Pediatric Care</a>
+                                    <span>March 2, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="sidebar-widget">
+                            <h4>Categories</h4>
+                            <ul class="cat-list">
+                                <li><a href="#">Child Health</a><span class="cat-count">20</span></li>
+                                <li><a href="#">Parent Education</a><span class="cat-count">18</span></li>
+                                <li><a href="#">Nutrition</a><span class="cat-count">12</span></li>
+                                <li><a href="#">Vaccination</a><span class="cat-count">10</span></li>
+                                <li><a href="#">Digital Health</a><span class="cat-count">15</span></li>
+                                <li><a href="#">Child Development</a><span class="cat-count">9</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="sidebar-widget">
+                            <h4>Tags</h4>
+                            <div class="tag-cloud">
+                                <a href="#">TotoAfya</a>
+                                <a href="#">Child Health</a>
+                                <a href="#">Parents</a>
+                                <a href="#">Nutrition</a>
+                                <a href="#">Healthcare</a>
+                                <a href="#">Wellness</a>
+                                <a href="#">Pediatrics</a>
+                                <a href="#">SDG3</a>
+                            </div>
+                        </div>
+
+                        <!-- About -->
+                        <div class="sidebar-widget">
+                            <h4>About TotoAfya</h4>
+                            <div class="about-widget">
+                                <p>TotoAfya is a digital platform focused on improving children's healthcare through accessible health information, parental guidance, and technology-driven solutions that support healthy childhood development.</p>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter -->
+                        <div class="sidebar-widget newsletter-sidebar">
+                            <h4>Newsletter</h4>
+                            <p>Get weekly health tips and articles delivered to your inbox.</p>
+                            <input type="email" placeholder="Enter your email">
+                            <button>Subscribe Now</button>
+                        </div>
+
+                    </div><!-- end col-lg-4 -->
+
+                </div>
+            </div>
+        </div>
+        <!-- Single Page End -->
+
+
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>456 Nyali Road, Mombasa, Kenya</p>
+                            <p><i class="fa fa-phone-alt"></i>+254 702 456 789</p>
+                            <p><i class="fa fa-envelope"></i>info@totoafya.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href=""><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="">About Us</a>
+                            <a href="">Contact Us</a>
+                            <a href="">Popular Causes</a>
+                            <a href="">Upcoming Events</a>
+                            <a href="">Latest Blog</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="">Terms of use</a>
+                            <a href="">Privacy policy</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form>
+                                <input class="form-control" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">TotoAfya</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        <div id="loader" class="show"><div class="loader"></div></div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/parallax/parallax.min.js"></script>
+        <script src="mail/jqBootstrapValidation.min.js"></script>
+        <script src="mail/contact.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>
